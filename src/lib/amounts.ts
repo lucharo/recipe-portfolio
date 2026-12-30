@@ -11,10 +11,11 @@ export const formatQuantity = (quantity: number): string => {
   const q = +quantity.toFixed(2);
   if (q === 0) return "";
   if (Number.isInteger(q)) return String(q);
+  if (q >= 100) return String(Math.round(q));
   const whole = Math.floor(q);
   const fraction = FRACTIONS[String(+(q - whole).toFixed(2))];
   if (fraction) return whole ? `${whole}${fraction}` : fraction;
-  return q >= 100 ? String(Math.round(q)) : String(q);
+  return String(q);
 };
 
 export const formatAmount = (quantity: number, unit: string): string =>

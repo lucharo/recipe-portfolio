@@ -45,17 +45,17 @@ ingredients:
   unit: ml
   steps:
   - 5
-- name: of peanut/almond butter
+- name: peanut/almond butter
   quantity: 4.0
   unit: tbsp
   steps:
   - 6
-- name: of coconut milk
+- name: coconut milk
   quantity: 1.0
   unit: can
   steps:
   - 6
-- name: of tofu
+- name: tofu
   quantity: 1.0
   unit: block
   steps:

@@ -26,8 +26,9 @@ class Timers {
     this.list = this.list.filter((t) => t.id !== id);
     this.#rung.delete(id);
     if (this.list.length === 0) {
-      clearInterval(this.#ticking);
-      this.#ticking = undefined;
+      this.#stopTicking();
+      void this.#audio?.close();
+      this.#audio = undefined;
     }
   }
 
@@ -35,8 +36,14 @@ class Timers {
     return Math.max(0, (timer.endsAt - this.now) / 1000);
   }
 
+  #stopTicking() {
+    clearInterval(this.#ticking);
+    this.#ticking = undefined;
+  }
+
   #tick() {
     this.now = Date.now();
+    if (this.list.every((t) => this.#rung.has(t.id))) this.#stopTicking();
     for (const t of this.list) {
       if (t.endsAt > this.now || this.#rung.has(t.id)) continue;
       this.#rung.add(t.id);

@@ -11,4 +11,6 @@ export default defineConfig({
       files: { assets: "public" },
     }),
   ],
+  // Tests run Svelte's browser build, so state behaves as it does on the page.
+  resolve: process.env.VITEST ? { conditions: ["browser"] } : undefined,
 });

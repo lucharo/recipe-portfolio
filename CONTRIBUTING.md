@@ -13,9 +13,9 @@
 ### The manual way
 
 1. Copy `src/recipes/_template.yaml` to `src/recipes/<slug>.yaml`.
-2. Fill in the fields. Pay special attention to the `steps:` array on each ingredient — it's 1-indexed and drives the Cooking Mode spotlight in [src/Recipe.tsx](src/Recipe.tsx).
+2. Fill in the fields. Pay special attention to the `steps:` array on each ingredient — it's 1-indexed and drives which ingredients are shown and crossed out while cooking.
 3. Drop a 4:3 JPEG at `public/images/<slug>.jpg`.
-4. `npm install && npm start` to verify the recipe renders.
+4. `npm test` checks the file. `npm run dev` shows it at `http://localhost:5173/<slug>`.
 5. Open a PR.
 
 ## Recipe schema
@@ -37,7 +37,7 @@ methods:
   - Step two.
 ```
 
-`generate-recipes-json.ts` rolls every `src/recipes/*.yaml` (excluding `_*.yaml`) into `src/recipes.json` during `prestart` / `prebuild`.
+The file name is the web address: `vegan-paella.yaml` opens at `/vegan-paella`. Files starting with `_` are left out. If we cook it differently from the source, say how under `changes`; it is shown next to the credit.
 
 ## Repo secrets
 
@@ -53,8 +53,8 @@ The `recipe-import` workflow needs these configured in Settings → Secrets and 
 
 ```sh
 npm install
-npm start             # serves on http://localhost:3000
-npm run build
+npm run dev       # http://localhost:5173
+npm test
+npm run check     # types
+npm run build     # static pages in build/
 ```
-
-Bun works too if you'd rather (`bun install && bun run start`). The `prestart` / `prebuild` hook regenerates `src/recipes.json` from the YAML files.

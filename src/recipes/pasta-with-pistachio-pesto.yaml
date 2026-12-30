@@ -21,7 +21,7 @@ ingredients:
   steps:
   - 2
   - 1
-- name: of spinach
+- name: spinach
   quantity: 500.0
   unit: g
   steps:
@@ -36,12 +36,12 @@ ingredients:
   unit: clove
   steps:
   - 2
-- name: of nutritional yeast
+- name: nutritional yeast
   quantity: 2.0
   unit: tbsp
   steps:
   - 2
-- name: of fresh basil
+- name: fresh basil
   quantity: 1.0
   unit: handful
   steps:

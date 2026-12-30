@@ -3,13 +3,13 @@ source: https://instagram.com/p/CVGA96hql9X
 image: lemon-cashew-pasta.jpg
 servings: 3
 ingredients:
-- name: of pasta
+- name: pasta
   quantity: 300.0
   unit: g
   steps:
   - 6
   - 7
-- name: of olive oil
+- name: olive oil
   quantity: 1.5
   unit: tbsp
   steps:
@@ -19,7 +19,7 @@ ingredients:
   unit: ''
   steps:
   - 2
-- name: of garlic
+- name: garlic
   quantity: 4.0
   unit: cloves
   steps:
@@ -45,12 +45,12 @@ ingredients:
   unit: cube
   steps:
   - 4
-- name: of water
+- name: water
   quantity: 120
   unit: ml
   steps:
   - 4
-- name: of nutritional yeast
+- name: nutritional yeast
   quantity: 4.0
   unit: tbsp
   steps:
@@ -61,7 +61,7 @@ ingredients:
   steps:
   - 4
   - 3
-- name: of parsley or basil
+- name: parsley or basil
   quantity: 1.0
   unit: handful
   steps:
@@ -69,7 +69,8 @@ ingredients:
 - name: salt and pepper
   quantity: 1.0
   unit: tsp
-  steps: []
+  steps:
+  - 7
 methods:
 - Soak the cashews in hot water for at least 10 minutes.
 - "In a pan, saut\xE9 the onion until translucent, then add the garlic, parsley stems,\

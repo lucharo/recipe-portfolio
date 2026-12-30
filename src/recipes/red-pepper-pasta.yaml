@@ -35,7 +35,7 @@ ingredients:
   steps:
   - 10
   - 6
-- name: of pasta water
+- name: pasta water
   quantity: 250
   unit: ml
   steps:
@@ -65,7 +65,7 @@ ingredients:
   unit: tbsp
   steps:
   - 8
-- name: of salt
+- name: salt
   quantity: 1.0
   unit: tsp
   steps:
@@ -75,17 +75,17 @@ ingredients:
   unit: tsp
   steps:
   - 8
-- name: of fresh basil (optional)
+- name: fresh basil (optional)
   quantity: 1.0
   unit: handful
   steps:
   - 11
-- name: of toasted cashews (optional)
+- name: toasted cashews (optional)
   quantity: 1.0
   unit: tbsp
   steps:
   - 11
-- name: of red chilli flakes (optional)
+- name: red chilli flakes (optional)
   quantity: 1.0
   unit: tsp
   steps:

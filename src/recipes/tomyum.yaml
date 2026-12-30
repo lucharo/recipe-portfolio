@@ -10,7 +10,7 @@ ingredients:
   - 1
   - 11
   - 4
-- name: of garlic
+- name: garlic
   quantity: 6.0
   unit: cloves
   steps:
@@ -79,18 +79,18 @@ ingredients:
   unit: tbsp
   steps:
   - 7
-- name: of soy sauce or vegan fish sauce
+- name: soy sauce or vegan fish sauce
   quantity: 3.0
   unit: tbsp
   steps:
   - 7
-- name: of lime juice
+- name: lime juice
   quantity: 120
   unit: ml
   steps:
   - 9
   - 12
-- name: of coconut milk
+- name: coconut milk
   quantity: 1.0
   unit: can
   steps:
@@ -100,7 +100,7 @@ ingredients:
   unit: tbsp
   steps:
   - 9
-- name: of rice noodles
+- name: rice noodles
   quantity: 300.0
   unit: g
   steps:

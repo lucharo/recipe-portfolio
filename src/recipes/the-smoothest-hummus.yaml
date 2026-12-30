@@ -3,21 +3,21 @@ source: https://instagram.com/p/Cg9pcjSKTrC
 image: hummus.jpeg
 servings: 4
 ingredients:
-- name: of chickpeas
+- name: chickpeas
   quantity: 1.0
   unit: can
   steps:
   - 1
   - 2
   - 3
-- name: of garlic
+- name: garlic
   quantity: 1.0
   unit: clove
   steps:
   - 1
   - 2
   - 3
-- name: of tahini
+- name: tahini
   quantity: 180
   unit: g
   steps:
@@ -43,7 +43,7 @@ ingredients:
   unit: tsp
   steps:
   - 6
-- name: of olive oil
+- name: olive oil
   quantity: 2.0
   unit: tbsp
   steps:

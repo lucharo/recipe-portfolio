@@ -3,7 +3,7 @@ source: https://www.youtube.com/watch?v=81qLj6Odfgs
 image: chanamasala.jpg
 servings: 4
 ingredients:
-- name: of chickpeas
+- name: chickpeas
   quantity: 2.0
   unit: cans
   steps:
@@ -21,13 +21,13 @@ ingredients:
   steps:
   - 1
   - 2
-- name: of ginger
+- name: ginger
   quantity: 1.0
   unit: thumb
   steps:
   - 1
   - 2
-- name: of coriander
+- name: coriander
   quantity: 1.0
   unit: handful
   steps:
@@ -41,7 +41,7 @@ ingredients:
   - 11
   - 1
   - 2
-- name: of tomatoes
+- name: tomatoes
   quantity: 1.0
   unit: can
   steps:

@@ -1,4 +1,5 @@
 import type { Attachment } from "svelte/attachments";
+import { on } from "svelte/events";
 import type { Ingredient, Recipe } from "./types.ts";
 
 const HOLD_TO_JUMP_MS = 600;
@@ -99,6 +100,7 @@ export class Cooking {
       if (!step) return;
       this.holding = step;
       current.timer = window.setTimeout(() => {
+        if (!this.on) return;
         current.jumped = true;
         this.holding = null;
         this.go(step);
@@ -114,7 +116,7 @@ export class Cooking {
       if (press?.id !== e.pointerId) return;
       const { jumped } = press;
       release();
-      if (jumped) return;
+      if (jumped || !this.on) return;
       if (e.clientX < window.innerWidth / 2) this.previous();
       else this.next();
     };
@@ -124,18 +126,16 @@ export class Cooking {
       if (this.on && !isControl(e.target)) e.preventDefault();
     };
 
-    node.addEventListener("pointerdown", down);
-    window.addEventListener("pointermove", move);
-    window.addEventListener("pointerup", up);
-    window.addEventListener("pointercancel", release);
-    node.addEventListener("contextmenu", menu);
+    const off = [
+      on(node, "pointerdown", down),
+      on(window, "pointermove", move),
+      on(window, "pointerup", up),
+      on(window, "pointercancel", release),
+      on(node, "contextmenu", menu),
+    ];
     return () => {
       release();
-      node.removeEventListener("pointerdown", down);
-      window.removeEventListener("pointermove", move);
-      window.removeEventListener("pointerup", up);
-      window.removeEventListener("pointercancel", release);
-      node.removeEventListener("contextmenu", menu);
+      off.forEach((remove) => remove());
     };
   };
 }
@@ -155,10 +155,10 @@ export const keepAwake = () => {
     }
   };
   void request();
-  document.addEventListener("visibilitychange", request);
+  const off = on(document, "visibilitychange", request);
   return () => {
     stopped = true;
-    document.removeEventListener("visibilitychange", request);
+    off();
     void lock?.release();
   };
 };

@@ -3,13 +3,13 @@ source: https://instagram.com/p/CcF1M-RDlg-
 image: cilantro-lime-noodles.jpg
 servings: 2
 ingredients:
-- name: of knife-cut noodles
+- name: knife-cut noodles
   quantity: 1.0
   unit: packet
   steps:
   - 1
   - 5
-- name: of cilantro
+- name: cilantro
   quantity: 1.0
   unit: handful
   steps:

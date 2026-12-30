@@ -1,9 +1,8 @@
 # Recipe schema template.
-# Copy this file to <slug>.yaml, fill in the fields, and commit. The
-# prebuild step (`node generate-recipes-json.ts`) will roll it into
-# `src/recipes.json`.
+# Copy this file to <slug>.yaml, fill in the fields, and commit. The file name
+# is the recipe's web address: vegan-paella.yaml opens at /vegan-paella.
 #
-# See `the_smoothest_hummus.yaml` for a real example.
+# See `the-smoothest-hummus.yaml` for a real example.
 
 # ---- Required ----
 
@@ -14,7 +13,7 @@ image: <slug>.jpg                   # Filename under public/images/ — set by t
 servings: 4                         # Integer
 
 # Each ingredient lists the 1-indexed step numbers it appears in. The
-# mapping powers the Cooking Mode ingredient spotlight in src/Recipe.tsx.
+# mapping shows and crosses out ingredients while cooking.
 # Use clean names: `chickpeas`, not `of chickpeas`.
 ingredients:
   - name: onion
@@ -37,5 +36,7 @@ methods:
 
 # creator: '@someone'   # Attribution handle; omit if unknown
 # deleted: false        # true if the source URL is dead; hides the link in UI
+# changes:              # What we do differently from the source, shown by the credit
+#   - 500 g of rice for 4 instead of 900 g for 7.
 # notes:
 #   - Stir occasionally or the bottom catches.
