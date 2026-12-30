@@ -61,6 +61,17 @@ test.each([0.33, 0.333, 1.125, 0.2, 2.6, 1500, 12.5])("%d g comes back as the sa
   expect(readRecipe(toText(recipe))?.ingredients).toEqual(recipe.ingredients);
 });
 
+test("every amount we can read comes back the same to three decimals", () => {
+  const amounts = Array.from({ length: 999 }, (_, i) => (i + 1) / 1000);
+  for (let bottom = 2; bottom <= 99; bottom++) for (let top = 1; top < bottom; top++) amounts.push(+(1 + top / bottom).toFixed(3));
+  const wrong = amounts.filter((quantity) => {
+    const recipe = { ...soup, ingredients: [{ name: "salt", quantity, unit: "tsp", steps: [] }] };
+    const [read] = readRecipe(toText(recipe))!.ingredients;
+    return read.quantity !== quantity || read.name !== "salt";
+  });
+  expect(wrong).toEqual([]);
+});
+
 test("lines the page reader would skip are kept, because a person typed them", () => {
   const odd = { ...soup, name: "5 Method Soup", methods: ["Make the sauce:", "Step 2", "https://example.com/video"] };
   expect(readRecipe(toText(odd))).toMatchObject({ name: odd.name, methods: odd.methods });

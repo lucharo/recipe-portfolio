@@ -8,13 +8,14 @@ const same = (text: string, quantity: number) => parseQuantity(text)?.toFixed(3)
 /** An amount that reads back as the same number: 0.5 is "1/2", and 1.125 is "1 1/8" because "1.125" may be a thousand. */
 const amountText = (quantity: number): string => {
   const nice = formatQuantity(quantity);
-  if (!nice || same(nice, quantity)) return nice;
+  if (!quantity || same(nice, quantity)) return nice;
   const whole = Math.floor(quantity);
-  for (let bottom = 3; bottom <= 16; bottom++) {
+  // Below 1 the decimals are safe, and easier to read than 7/57.
+  for (let bottom = 3; bottom <= (whole ? 99 : 16); bottom++) {
     const text = `${whole || ""} ${Math.round((quantity - whole) * bottom)}/${bottom}`.trim();
     if (same(text, quantity)) return text;
   }
-  return String(+quantity.toFixed(2));
+  return String(+quantity.toFixed(whole ? 2 : 3));
 };
 
 const ingredientText = ({ quantity, unit, name }: Ingredient) =>
