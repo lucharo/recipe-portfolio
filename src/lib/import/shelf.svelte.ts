@@ -60,12 +60,21 @@ export class Shelf {
   /** Why the last change is only kept until the page closes. */
   problem = $state<"full" | "blocked" | null>(null);
   removed = $state.raw<{ saved: Saved; at: number } | null>(null);
+  /** Changes the storage does not have yet, made again on whatever other tabs saved meanwhile. */
+  #unsaved: ((list: Saved[]) => Saved[])[] = [];
 
   /** Reads the saved recipes and follows changes from other tabs, until the returned function is called. */
   open() {
-    this.#read();
+    const read = () => {
+      try {
+        this.#read();
+      } catch {
+        this.problem = "blocked";
+      }
+    };
+    read();
     return on(window, "storage", (event) => {
-      if (event.key === KEY || event.key === null) this.#read();
+      if (event.key === KEY || event.key === null) read();
     });
   }
 
@@ -76,7 +85,10 @@ export class Shelf {
   }
 
   replace(id: string, recipe: ImportedRecipe) {
-    this.#change((list) => list.map((saved) => (saved.id === id ? { id, recipe } : saved)));
+    this.#change((list) =>
+      // Another tab may have deleted it.
+      list.some((saved) => saved.id === id) ? list.map((saved) => (saved.id === id ? { id, recipe } : saved)) : [{ id, recipe }, ...list],
+    );
   }
 
   remove(id: string) {
@@ -94,25 +106,22 @@ export class Shelf {
   }
 
   #read() {
-    // The list here has something the storage does not.
-    if (this.problem) return;
-    try {
-      const before = new Map(this.list.map((saved) => [saved.id, saved]));
-      // The same object when nothing changed, so another tab never restarts what you are cooking.
-      this.list = asList(localStorage.getItem(KEY)).map((saved) => {
-        const known = before.get(saved.id);
-        return known && JSON.stringify(known) === JSON.stringify(saved) ? known : saved;
-      });
-    } catch {
-      this.problem = "blocked";
-    }
+    const before = new Map(this.list.map((saved) => [saved.id, saved]));
+    const stored = asList(localStorage.getItem(KEY));
+    // The same object when nothing changed, so another tab never restarts what you are cooking.
+    this.list = this.#unsaved.reduce((list, update) => update(list), stored).map((saved) => {
+      const known = before.get(saved.id);
+      return known && JSON.stringify(known) === JSON.stringify(saved) ? known : saved;
+    });
   }
 
   #change(update: (list: Saved[]) => Saved[]) {
-    this.#read();
     this.list = update(this.list);
+    this.#unsaved.push(update);
     try {
+      this.#read();
       localStorage.setItem(KEY, JSON.stringify(this.list));
+      this.#unsaved = [];
       this.problem = null;
     } catch (error) {
       this.problem = error instanceof DOMException && error.name === "QuotaExceededError" ? "full" : "blocked";

@@ -129,6 +129,38 @@ describe("when the browser will not store", () => {
     expect([shelf.problem, names(open())]).toEqual([null, ["Small", "Soup"]]);
   });
 
+  test("full: what another tab saves meanwhile is kept, and so is every change made here", () => {
+    const [one, two] = [open(), open()];
+    const edited = one.add(named("Edited"));
+    const deleted = one.add(named("Deleted"));
+    const both = one.add(named("Edited here, deleted there"));
+    const full = refuse("setItem", "QuotaExceededError");
+    one.add(named("Unsaved"));
+    one.replace(edited, named("Edited twice"));
+    one.replace(both, named("Still here"));
+    one.remove(deleted);
+    full.mockRestore();
+    two.add(named("Elsewhere"));
+    two.remove(both);
+    window.dispatchEvent(new StorageEvent("storage", { key: KEY }));
+    const all = ["Still here", "Unsaved", "Elsewhere", "Edited twice"];
+    expect([one.problem, names(one)]).toEqual(["full", all]);
+    one.add(named("Last"));
+    expect([one.problem, names(open())]).toEqual([null, ["Last", ...all]]);
+  });
+
+  test("a failed read never overwrites what is stored", () => {
+    const shelf = open();
+    shelf.add(soup);
+    const blocked = refuse("getItem", "SecurityError");
+    shelf.add(named("Eggs"));
+    expect([shelf.problem, names(shelf)]).toEqual(["blocked", ["Eggs", "Soup"]]);
+    blocked.mockRestore();
+    expect(names(open())).toEqual(["Soup"]);
+    shelf.add(named("Last"));
+    expect([shelf.problem, names(open())]).toEqual([null, ["Last", "Eggs", "Soup"]]);
+  });
+
   test("blocked: says so, and the recipes work until the page closes", () => {
     refuse("getItem", "SecurityError");
     refuse("setItem", "SecurityError");
