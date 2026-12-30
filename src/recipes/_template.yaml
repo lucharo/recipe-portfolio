@@ -36,7 +36,7 @@ methods:
 
 # creator: '@someone'   # Attribution handle; omit if unknown
 # deleted: false        # true if the source URL is dead; hides the link in UI
-# changes:              # What we do differently from the source, shown by the credit
-#   - 500 g of rice for 4 instead of 900 g for 7.
+# changes:              # What we do differently from the source, shown at the end of the page
+#   - 500 g of rice for 4 instead of 900 g for 7   # no full stop: the page adds it
 # notes:
 #   - Stir occasionally or the bottom catches.

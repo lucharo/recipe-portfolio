@@ -66,12 +66,11 @@
     <div>
       <h1>{name}</h1>
       <p class="source">
-        {recipe.changes ? "modified from" : "from"}
+        {#if recipe.changes}modified<a class="mark" href="#our-changes" aria-label="see our changes">*</a> from{:else}from{/if}
         {#if source.link}
           <a href={source.link} target="_blank" rel="noreferrer">{source.text}</a>&nbsp;<Icon name="external" size={12} />
         {:else}{source.text}{/if}
       </p>
-      {#if recipe.changes}<p class="changes"><b>our changes:</b> {recipe.changes.join(". ")}.</p>{/if}
 
       <div class="servings" role="group" aria-label="Servings">
         <span>servings</span>
@@ -174,6 +173,7 @@
           </ul>
         </div>
       {/if}
+      {#if recipe.changes}<p class="changes" id="our-changes">* our changes: {recipe.changes.join(". ")}.</p>{/if}
     </section>
   </div>
 </main>
@@ -185,9 +185,9 @@
 
   header { display: grid; grid-template-columns: minmax(0, 1fr) 240px; gap: 32px; margin-bottom: 20px; }
   h1 { font-size: clamp(28px, 4vw, 44px); line-height: 1.1; letter-spacing: -0.01em; margin-bottom: 10px; text-wrap: balance; }
-  .source, .changes { color: var(--fg-2); max-width: 68ch; }
+  .source { color: var(--fg-2); }
+  .mark { padding: 8px 6px 8px 1px; margin-right: -6px; text-decoration: none; }
   .source :global(svg) { vertical-align: -1px; }
-  .changes { margin-top: 8px; font-size: 14px; }
 
   .servings { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 18px; }
   .servings > span { margin-right: 6px; color: var(--fg-2); }
@@ -240,6 +240,7 @@
   .notes { margin-top: 28px; }
   .notes li { padding: 0 0 6px 63px; color: var(--fg-2); text-indent: -18px; }
   .notes li::before { content: "- "; color: var(--fg-3); }
+  .changes { margin-top: 24px; padding: 12px 0 0 63px; border-top: 1px dashed var(--rule); font-size: 13px; color: var(--fg-2); text-indent: -2ch; }
 
   @media (max-width: 700px) {
     .page { padding-top: 12px; }
@@ -251,7 +252,7 @@
     .ingredients { position: static; max-height: none; }
 
     /* Cooking on a phone: this step, what it needs, and a look at the next one. */
-    .cooking header, .cooking .back, .cooking .notes { display: none; }
+    .cooking header, .cooking .back, .cooking .notes, .cooking .changes { display: none; }
     .cooking .ingredients li:not(.use), .cooking ol li:not(.now, .next) { display: none; }
     .cooking .use > :last-child::after { content: none; }
     .cooking .controls .box { padding: 0 10px; }

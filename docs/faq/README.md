@@ -4,7 +4,7 @@
 
 **Short answer:** Tap the left half of the ingredients and method to go back and the right half to go on. Hold a step for 600 ms to jump to it. Moving far enough to scroll cancels either.
 
-The controls are shown before you start, once a week. On a keyboard, use ← and → or Space, Escape to stop, or press Enter on a step number.
+On a touch screen the controls are shown before you start, once a week. On a keyboard, use ← and → or Space, Escape to stop, or press Enter on a step number.
 
 ### Sources
 
