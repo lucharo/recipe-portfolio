@@ -184,6 +184,23 @@ describe("pasted text", () => {
     expect({ ...result, name: result?.name.replace(" 🥞", "") }).toEqual(pancakes);
   });
 
+  test.each([
+    ["one line", "in cold water for 5 minutes.", "Cool the eggs in cold water for 5 minutes."],
+    ["two lines", "in cold water\nfor 5 minutes.\nPrint this recipe.", "Cool the eggs in cold water for 5 minutes."],
+    ["a line from a number", "5 minutes in cold water.", "Cool the eggs 5 minutes in cold water."],
+    ["a footer", "Print this recipe.\nin cold water.", "Cool the eggs"],
+    ["a footer in small letters", "share on facebook\nprint", "Cool the eggs"],
+    ["a link", "https://example.com/eggs.", "Cool the eggs"],
+  ])("after the last numbered step: %s", (_, after, last) => {
+    const result = fromText(`Eggs\nIngredients\n2 eggs\n1 tsp salt\nMethod\n1. Boil the eggs.\n2. Cool the eggs\n${after}`);
+    expect(result?.methods).toEqual(["Boil the eggs.", last]);
+  });
+
+  test("a small-letter line after a finished last step is not part of it", () => {
+    const result = fromText("Eggs\nIngredients\n2 eggs\n1 tsp salt\nMethod\n1. Boil the eggs.\n2. Cool the eggs.\nmade by a friend.");
+    expect(result?.methods).toEqual(["Boil the eggs.", "Cool the eggs."]);
+  });
+
   test("Spanish headings", () => {
     expect(fromText("Tortilla\nRaciones: 4\nIngredientes:\n3 huevos\n1 cucharadita de sal\nPreparación:\nBate los huevos con la sal.")).toEqual({
       name: "Tortilla",

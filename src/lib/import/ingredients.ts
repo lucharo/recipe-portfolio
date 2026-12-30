@@ -33,6 +33,10 @@ const UNITS = new Map([
 const LIQUID =
   /(?:^|\s)(?:water|milk|buttermilk|cream|broth|stock|juice|wine|vinegar|oil|syrup|sauce|beer|soda|coffee|tea|mirin|sake|brine|passata)$|^(?:agua|leche|caldo|zumo|jugo|vino|aceite|vinagre|nata|cerveza|salsa|sirope)(?:\s|$)/;
 
+/** Powdered milk is weighed, but dry wine is poured. */
+const DRY =
+  /^[^,(]*\b(?:powdered|dehydrated|en polvo|(?:dry|dried) (?:[\p{L}-]+ )*(?:butter)?milk)\b|[,(] ?(?:powdered|dried|dehydrated|en polvo)\b/u;
+
 const NUMBER = String.raw`\d{1,5}(?:[.,]\d{1,3})?(?: \d{1,2}/\d{1,2}|/\d{1,2})?`;
 const AMOUNT = new RegExp(String.raw`^(${NUMBER})(?: ?(?:-|–|—) ?(${NUMBER})| (?:to|or|a|o) (${NUMBER}))?`, "i");
 const SAME = String.raw`(?:about |approx\.? |~ ?)?(${NUMBER}) ?(\p{L}+)\.?`;
@@ -55,8 +59,10 @@ const round = (n: number, unit: string) => {
   return Math.max(1, Math.round(n / to) * to);
 };
 
-const isLiquid = (name: string) =>
-  LIQUID.test(name.toLowerCase().split(/[,(]| (?:or|plus|at|of choice|for) /)[0].trim());
+const isLiquid = (name: string) => {
+  const [first] = name.toLowerCase().split(/ (?:or|plus|at|of choice|for) /);
+  return LIQUID.test(first.split(/[,(]/)[0].trim()) && !DRY.test(first);
+};
 
 const tidy = (name: string) =>
   name.replace(/^[\s,.:)–—-]+/, "").replace(/[\s,;:–—-]+$/, "").replace(/ +,/g, ",");

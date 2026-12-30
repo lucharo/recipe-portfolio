@@ -1,12 +1,13 @@
 import { parseQuantity } from "../amounts.ts";
 import { spellFractions } from "./ingredients.ts";
 
-const N = String.raw`\d{1,3}(?:\.\d{1,2})?(?: \d/\d{1,2}|/\d{1,2})?`;
+// "1-1/2" is 1 1/2: a range goes up.
+const N = String.raw`\d{1,3}(?:(?: ?[-–] ?| )\d/\d{1,2}|/\d{1,2}|\.\d{1,2})?`;
 const RANGE = String.raw`(${N})(?: ?(-|–|to|x|×|by) ?(${N}))?(?: ?[x×] ?(${N}))?`;
 const CELSIUS = String.raw`\d{2,3}(?: ?(?:-|–) ?\d{2,3})? ?(?:°|º|degrees )? ?C\b`;
 const FAHRENHEIT = String.raw`(?<![\d.])(\d{2,3})(?: ?(?:-|–|to) ?(\d{2,3}))? ?(?:°|º|degrees? )? ?(?:F\b|Fahrenheit\b)`;
 const SHAPE = "long|wide|thick|deep|round|square|across|diameter|pieces?|cubes?|slices?|chunks?|pan|tin|dish|x";
-const INCHES = String.raw`(?<![\d.])${RANGE}(?:[ -]?(?:inch(?:es)?|pulgadas?)\b|[ -]?in\b\.?(?= (?:${SHAPE})\b|\))|″|["”](?= (?:${SHAPE})\b))`;
+const INCHES = String.raw`(?<![\d.])${RANGE}(?: ?-?(?:inch(?:es)?|pulgadas?)\b|[ -]?in\b\.?(?= (?:${SHAPE})\b|\))|″|["”](?= (?:${SHAPE})\b))`;
 const CM = String.raw`\d[\d., x×–-]{0,12} ?cm\b`;
 
 // Ovens go in tens. Below that the number matters: 165 °F inside a chicken is 74 °C, not 70.
@@ -16,7 +17,7 @@ const celsius = (f: string) => {
 };
 
 const centimetres = (inches: string) => {
-  const cm = (parseQuantity(inches) ?? 0) * 2.54;
+  const cm = (parseQuantity(inches.replace(/[-–]/, " ")) ?? 0) * 2.54;
   return cm >= 5 ? Math.round(cm) : +cm.toFixed(1);
 };
 
@@ -58,6 +59,9 @@ const VAGUE = new Set(
   stems("juice sauce powder paste seasoning mix mixture ring brown golden white black red green yellow hot cold warm sweet spicy dark light whole salsa zumo"),
 );
 
+// "Basil leaves" are also "basil", but "vegetable stock" is not "vegetables".
+const PARTS = new Set(stems("leaf leaves flowers florets fillets breasts thighs wings drumsticks stems seeds kernels"));
+
 /** Tomatoes and tomato, limones and limón, berries and berry come out the same. */
 function stems(text: string): string[] {
   const plain = text.toLowerCase().normalize("NFD").replace(/\p{M}/gu, "");
@@ -75,9 +79,9 @@ const callings = (name: string, spanish: boolean, amount: number): string[][] =>
   const parts = (amount ? whole.split(",")[0] : whole).split(/,|\/| (?:and|or|y|o|&) /i);
   return parts.flatMap((part) => {
     const all = nameWords(part.split(/ (?:to taste|al gusto|for|para) /i)[0]).slice(0, 8);
-    return all
-      .map((_, i) => (spanish ? all.slice(0, all.length - i) : all.slice(i)))
-      .filter((words, i) => !i || words.length > 1 || !VAGUE.has(words[0]));
+    const ways = all.map((_, i) => (spanish ? all.slice(0, all.length - i) : all.slice(i)));
+    if (!spanish && PARTS.has(all[all.length - 1])) ways.push(...ways.slice(0, -1).map((words) => words.slice(0, -1)));
+    return ways.filter((words, i) => !i || words.length > 1 || !VAGUE.has(words[0]));
   });
 };
 

@@ -31,6 +31,15 @@ describe("changes cups, oz and lb to metric", () => {
     ["8 oz milk", 240, "ml", "milk"],
     ["8 oz cream cheese", 230, "g", "cream cheese"],
     ["1 lb potatoes", 450, "g", "potatoes"],
+    ["8 oz dry white wine", 240, "ml", "dry white wine"],
+    ["1 cup milk or milk powder", 250, "ml", "milk or milk powder"],
+    // Dry forms are weighed.
+    ["1 oz powdered milk", 30, "g", "powdered milk"],
+    ["1 oz nonfat dry milk", 30, "g", "nonfat dry milk"],
+    ["1 oz dried skimmed milk", 30, "g", "dried skimmed milk"],
+    ["1 oz milk, powdered", 30, "g", "milk, powdered"],
+    ["1 oz coconut milk powder", 30, "g", "coconut milk powder"],
+    ["1 oz leche en polvo", 30, "g", "leche en polvo"],
     // The line already says it in metric.
     ["1 cup (120 g) flour", 120, "g", "flour"],
     ["1 cup flour (120 g)", 120, "g", "flour"],
@@ -41,8 +50,8 @@ describe("changes cups, oz and lb to metric", () => {
   });
 });
 
-test("a cup of a solid stays a cup, because its weight is not known", () => {
-  expect(parseIngredient("2 cups of rice")).toEqual({ name: "cups of rice", quantity: 2, unit: "", cups: true });
+test.each(["cups of rice", "cups powdered milk", "cups milk powder"])("2 %s stays in cups, because its weight is not known", (name) => {
+  expect(parseIngredient(`2 ${name}`)).toEqual({ name, quantity: 2, unit: "", cups: true });
 });
 
 test.each([

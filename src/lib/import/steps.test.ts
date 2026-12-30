@@ -13,6 +13,13 @@ test.each([
   ["Roll to 12x8x2 inches.", "Roll to 30x20x5 cm."],
   ["Cut into ½ inch cubes.", "Cut into 1.3 cm cubes."],
   ["Cut it 1 to 2 in thick.", "Cut it 2.5-5 cm thick."],
+  ["Cut into 1-1/2 inch cubes.", "Cut into 3.8 cm cubes."],
+  ["Cut into 1-½-inch cubes.", "Cut into 3.8 cm cubes."],
+  ["Use a 9x1-1/2 inch tin.", "Use a 23x3.8 cm tin."],
+  ["Cut 1-2 inch pieces.", "Cut 2.5-5 cm pieces."],
+  ["Cut 1-1 1/2 inch pieces.", "Cut 2.5-3.8 cm pieces."],
+  ["Cut 1/2-3/4 inch pieces.", "Cut 1.3-1.9 cm pieces."],
+  ["Use a 9x13 inch tin.", "Use a 23x33 cm tin."],
   // Not inches.
   ["Put 2 in the pan.", "Put 2 in the pan."],
 ])("%s", (step, metric) => {
@@ -38,6 +45,17 @@ test("the longest name wins", () => {
     water: [1],
     "sparkling water": [2],
   });
+});
+
+test("a leaf, fillet or other part is also called by the name before it", () => {
+  const steps = ["Add the basil leaves.", "Brown the chicken thighs in chicken stock.", "Garnish with basil and return the chicken."];
+  expect(link(["basil leaves", "chicken thighs", "chicken stock"], steps)).toEqual({
+    "basil leaves": [1, 3],
+    "chicken thighs": [2, 3],
+    "chicken stock": [2],
+  });
+  expect(link(["basil leaves", "dried basil"], ["Add the basil leaves.", "Add the basil."])).toEqual({ "basil leaves": [1], "dried basil": [2] });
+  expect(link(["vegetable stock"], ["Pour in the vegetable stock.", "Stir the vegetables."])).toEqual({ "vegetable stock": [1] });
 });
 
 test("a common word alone is not a mention", () => {

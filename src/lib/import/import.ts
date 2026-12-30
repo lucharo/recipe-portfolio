@@ -162,6 +162,8 @@ const isGroup = (line: Line) =>
   (line.level > 0 || /:$/.test(line.text) || /^(?:for the|para (?:el|la|los|las)) [^,:.\d]{1,40}$/i.test(line.text)) &&
   !hasAmount(line);
 
+const ENDED = /[.!?)]$/;
+
 /** Cuts a last list where it stops being a list, so a page's footer is not read as steps. */
 const listOnly = (lines: Line[]): { kept: Line[]; next?: Line } => {
   const first = lines.findIndex((line) => line.mark);
@@ -169,6 +171,10 @@ const listOnly = (lines: Line[]): { kept: Line[]; next?: Line } => {
   if (first >= 0 && first <= 2 && lines.some((line, i) => i > first && line.mark)) {
     end = first + 1;
     for (let i = end; i < lines.length && i - end < 3; i++) if (lines[i].mark) end = i + 1;
+    // The last step may go on over more lines. A full stop at their end tells them from a footer.
+    const { mark, text } = lines[end - 1];
+    const more = lines.slice(end, end + 1 + lines.slice(end, end + 3).findIndex((line) => ENDED.test(line.text)));
+    if (mark === "number" && !ENDED.test(text) && more.every((line) => !line.mark && /^[\p{Ll}\d]/u.test(line.text))) end += more.length;
   }
   const stop = lines.findIndex((line, i) => i > 0 && i < end && (isLink(line.text) || line.gap));
   if (stop > 0) end = stop;
@@ -183,7 +189,7 @@ const toSteps = (lines: Line[], groups: string[]): string[] => {
     if (isGroup(line)) {
       groups.push(line.text);
       numbered = false;
-    } else if (numbered && !line.mark && (/^\p{Ll}/u.test(line.text) || !/[.!?)]$/.test(steps[steps.length - 1]))) {
+    } else if (numbered && !line.mark && (/^\p{Ll}/u.test(line.text) || !ENDED.test(steps[steps.length - 1]))) {
       // The rest of a numbered step that was broken over two lines.
       steps[steps.length - 1] += ` ${line.text}`;
     } else {
