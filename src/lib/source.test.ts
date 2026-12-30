@@ -20,6 +20,11 @@ test("a deleted post is named but not linked", () => {
   });
 });
 
+test("with no source it names the person, or nobody", () => {
+  expect(sourceLabel({ source: null, creator: "Ana" })).toEqual({ text: "Ana", link: null });
+  expect(sourceLabel({ source: null })).toEqual({ text: "", link: null });
+});
+
 test.each(["my grandmother", "javascript:alert(1)"])("%s never becomes a link", (source) => {
   expect(sourceLabel({ source }).link).toBeNull();
 });
