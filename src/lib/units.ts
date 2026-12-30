@@ -66,20 +66,28 @@ const inches = (cm: number) => {
 };
 
 const NUMBER = String.raw`\d+(?:[.,]\d{1,2})?`;
+const FRACTION = "¼-¾⅐-⅞";
 
-/** Rewrites every "180°C", "20×20 cm" and "400-500 g". A number without a unit has the last one's. */
+/** Rewrites every "180°C", "20×20 cm" and "400-500 g". A number without a unit has the last one's.
+ *  "250 ml (1 cup)" gives both already, so it stays as it is. */
 const rewrite = (
   text: string,
-  { unit, between, sign = "" }: { unit: string; between: string; sign?: string },
+  { unit, between, us: other, sign = "" }: { unit: string; between: string; us: string; sign?: string },
   convert: (n: number, unit: string) => [amount: string, unit: string],
 ) => {
   // Not part of a word, a web address, a fraction or 1,000.
   const list = new RegExp(
-    String.raw`(?:\b([Aa])n? )?(?<![\w.,/–-])${sign}(?:${NUMBER}(?: ?(?:${unit}))? ?(?:${between}) ?){0,3}${NUMBER} ?(${unit})(?![\p{L}\d])`,
+    String.raw`(?:\b([Aa])n? )?(?<![\w.,/–-])(?:${sign}${NUMBER}(?: ?(?:${unit}))? ?(?:${between}) ?){0,3}${sign}${NUMBER} ?(${unit})(?![\p{L}\d])`,
     "gu",
   );
-  const one = new RegExp(String.raw`(^${sign}${NUMBER}|${NUMBER})(?: ?(${unit}))?`, "gu");
-  return text.replace(list, (found: string, article: string | undefined, last: string) => {
+  // The dash in "180-200" is not a minus.
+  const one = new RegExp(String.raw`((?:(?<=^|(?:${between}) ?)${sign})?${NUMBER})(?: ?(${unit}))?`, "gu");
+  // "(", " milk (", "/", " or ", "(about ": what stands between the two when a text gives both.
+  const beside = String.raw`(?:(?: \p{L}+){0,3} ?\((?:[^()]*, ?)?| fan ?/| ?[/=]| or) ?(?:(?:about|approx\.?|or) |~ ?)?`;
+  const before = new RegExp(String.raw`[\d${FRACTION}] ?-?(?:${other})${beside}$`, "iu");
+  const after = new RegExp(String.raw`^${beside}-?[\d${FRACTION}][\d\s.,/x×–${FRACTION}-]*(?:${other})`, "iu");
+  return text.replace(list, (found: string, article: string | undefined, last: string, at: number) => {
+    if (before.test(text.slice(Math.max(0, at - 50), at)) || after.test(text.slice(at + found.length, at + found.length + 50))) return found;
     const all = article ? found.slice(found.indexOf(" ") + 1) : found;
     const numbers = [...all.matchAll(one)].map(([, n, own]) => convert(Number(n.replace(",", ".")), own ?? last));
     const lastUnit = numbers[numbers.length - 1][1];
@@ -93,29 +101,36 @@ const rewrite = (
   });
 };
 
-const CELSIUS = { unit: String.raw`(?:°|º|degrees?) ?C(?:elsius)?|(?<=\d\d ?)C`, between: "-|–|to|/", sign: "-?" };
-const CENTIMETRES = { unit: "cm|mm", between: "x|×|by|-|–|to" };
+const CELSIUS = {
+  unit: String.raw`(?:°|º|degrees?) ?C(?:elsius)?|(?<=\d\d ?)C`,
+  between: "-|–|to|/",
+  us: String.raw`(?:°|º|degrees?)? ?F(?:ahrenheit)?(?!\p{L})`,
+  sign: "-?",
+};
+const CENTIMETRES = { unit: "cm|mm", between: "x|×|by|-|–|to", us: String.raw`inch(?:es)?|["”″]` };
 // Longest first, or "litres" would be read as "l".
-const AMOUNT = { unit: "kg|grams?|g|m[lL]|litres?|liters?|[lL]", between: "-|–|to" };
+const AMOUNT = {
+  unit: "kg|grams?|g|m[lL]|litres?|liters?|[lL]",
+  between: "-|–|to",
+  us: String.raw`(?:fl ?)?oz|ounces?|lbs?|pounds?|cups?`,
+};
 
-/** A step or note with its temperatures, sizes and amounts switched. One that gives both already stays as it is. */
+/** A step or note with its temperatures, sizes and amounts switched. */
 export const textInUnits = (text: string, units: Units): string => {
   if (units === "metric") return text;
-  let us = text;
-  if (!/(?:[°º\d]|degrees?) ?F\b|fahrenheit/i.test(text)) {
-    us = rewrite(us, CELSIUS, (c) => [fahrenheit(c), "°F"])
-      // 170 and 180 °C are the same oven step.
-      .replace(/\b(\d+)(?:-|–| to )\1°F/g, "$1°F");
-  }
-  if (!/\binch|\d ?["”″]/i.test(text)) {
-    us = rewrite(us, CENTIMETRES, (n, unit) => [inches(unit === "mm" ? n / 10 : n), " inch"]);
-  }
-  if (!/[\d¼-¾⅐-⅞][ -]?(?:oz|ounces?|lbs?|pounds?|cups?)\b/i.test(text)) {
-    us = rewrite(us, AMOUNT, (n, word) => {
+  return rewrite(
+    rewrite(
+      rewrite(text, CELSIUS, (c) => [fahrenheit(c), "°F"])
+        // 170 and 180 °C are the same oven step.
+        .replace(/\b(\d+)(?:-|–| to )\1°F/g, "$1°F"),
+      CENTIMETRES,
+      (n, unit) => [inches(unit === "mm" ? n / 10 : n), " inch"],
+    ),
+    AMOUNT,
+    (n, word) => {
       const large = /^(?:kg|l)/i.test(word) ? 1000 : 1;
       const { amount, unit } = inUnits(n * large, /^k?g/.test(word) ? "g" : "ml", "US");
       return [formatQuantity(amount), ` ${unit}`];
-    });
-  }
-  return us;
+    },
+  );
 };
