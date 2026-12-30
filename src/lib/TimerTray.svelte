@@ -7,11 +7,21 @@
 {#if timers.list.length}
   <ul aria-label="Timers">
     {#each timers.list as timer (timer.id)}
+      {const paused = $derived(timer.paused !== undefined)}
       <li class={{ done: timers.left(timer) === 0 }}>
         <strong role={timers.left(timer) === 0 ? "alert" : undefined}>
           {timers.left(timer) === 0 ? "done!" : clock(timers.left(timer))}
         </strong>
-        <span>{timer.label}</span>
+        <span>{timer.label}{paused ? ", paused" : ""}</span>
+        {#if timers.left(timer) > 0}
+          <button
+            class="icon-button"
+            aria-label="{paused ? 'Resume' : 'Pause'} the timer for {timer.label}"
+            onclick={() => (paused ? timers.resume(timer) : timers.pause(timer))}
+          >
+            <Icon name={paused ? "play" : "pause"} />
+          </button>
+        {/if}
         <button class="icon-button" aria-label="Stop the timer for {timer.label}" onclick={() => timers.remove(timer.id)}>
           <Icon name="x" />
         </button>
@@ -35,15 +45,14 @@
   li {
     display: flex;
     align-items: center;
-    gap: 12px;
     padding: 4px 4px 4px 16px;
     background: var(--fg);
     color: var(--bg);
     border-radius: 4px;
     pointer-events: auto;
   }
-  strong { font-size: 24px; line-height: 1; font-variant-numeric: tabular-nums; }
-  span { font-size: 13px; }
+  strong { margin-right: 12px; font-size: 24px; line-height: 1; font-variant-numeric: tabular-nums; }
+  span { margin-right: 6px; font-size: 13px; }
   button { color: inherit; }
   .done { background: var(--accent); }
 </style>

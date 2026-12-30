@@ -39,7 +39,7 @@ _Created: 2026-08-26 · Updated: 2026-08-26 · Verified: 2026-08-26_
 
 ## Can a timed method step start a timer?
 
-**Short answer:** Yes. Tap a time in a step and its timer starts. A range such as 15-18 minutes rings at the shorter time, when you should first look at the food. Timers keep running when you move to another step or recipe, but not when you close or reload the page.
+**Short answer:** Yes. Tap a time in a step and its timer starts. A range such as 15-18 minutes rings at the shorter time, when you should first look at the food. You can pause it, and tapping the time again after it rings starts it again. Timers keep running when you move to another step or recipe, but not when you close or reload the page.
 
 ### Sources
 
