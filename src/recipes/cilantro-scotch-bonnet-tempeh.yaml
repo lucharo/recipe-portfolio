@@ -1,6 +1,11 @@
 name: Cilantro Scotch Bonnet Tempeh
 source: https://www.gazoakleychef.com/recipes/cilantro-marinated-tempeh/
 image: cilantro-scotch-bonnet-tempeh.jpg
+photo:
+  by: J Doll
+  link: https://commons.wikimedia.org/wiki/File:Smoky_Grilled_Tempeh_(140491151).jpeg
+  license: CC BY 3.0
+  terms: https://creativecommons.org/licenses/by/3.0/
 servings: 4
 ingredients:
   - name: coriander

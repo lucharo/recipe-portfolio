@@ -1,6 +1,11 @@
 name: Quick Mediterranean Tempeh
 source: https://claude.ai/share/d756269f-7bee-4776-bbf6-1ec486054f4e
 image: mediterranean-tempeh.jpg
+photo:
+  by: SaltySemanticSchmuck
+  link: https://commons.wikimedia.org/wiki/File:Pan-frying_bites_of_tempeh.jpg
+  license: CC BY-SA 4.0
+  terms: https://creativecommons.org/licenses/by-sa/4.0/
 servings: 4
 ingredients:
   - name: tempeh block, cubed

@@ -177,7 +177,11 @@
           </ul>
         </div>
       {/if}
-      {#if recipe.changes}<p class="changes" id="our-changes">* our changes: {recipe.changes.join(". ")}.</p>{/if}
+      {#if recipe.changes}<p class="footnote" id="our-changes">* our changes: {recipe.changes.join(". ")}.</p>{/if}
+      {#if recipe.photo}
+        {const { by, link, license, terms } = $derived(recipe.photo)}
+        <p class="footnote">photo: <a href={link} target="_blank" rel="noreferrer">{by}</a>, <a href={terms} target="_blank" rel="noreferrer">{license}</a>, cropped.</p>
+      {/if}
     </section>
   </div>
 </main>
@@ -240,7 +244,7 @@
   .notes { margin-top: 28px; }
   .notes li { padding: 0 0 6px 63px; color: var(--fg-2); text-indent: -18px; }
   .notes li::before { content: "- "; color: var(--fg-3); }
-  .changes { margin-top: 24px; padding: 12px 0 0 63px; border-top: 1px dashed var(--rule); font-size: 13px; color: var(--fg-2); text-indent: -2ch; }
+  .footnote { margin-top: 24px; padding: 12px 0 0 63px; border-top: 1px dashed var(--rule); font-size: 13px; color: var(--fg-2); text-indent: -2ch; }
 
   @media (max-width: 700px) {
     .page { padding-top: 12px; }
@@ -251,7 +255,7 @@
     .ingredients { position: static; max-height: none; }
 
     /* Cooking on a phone: this step, what it needs, and a look at the next one. */
-    .cooking header, .cooking .back, .cooking .notes, .cooking .changes { display: none; }
+    .cooking header, .cooking .back, .cooking .notes, .cooking .footnote { display: none; }
     .cooking .ingredients li:not(.use), .cooking ol li:not(.now, .next) { display: none; }
     .cooking .use > :last-child::after { content: none; }
     .cooking .controls .box { padding: 0 10px; }

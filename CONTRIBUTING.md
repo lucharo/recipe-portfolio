@@ -37,7 +37,7 @@ methods:
   - Step two.
 ```
 
-The file name is the web address: `vegan-paella.yaml` opens at `/vegan-paella`. Files starting with `_` are left out. If we cook it differently from the source, say how under `changes`; it is shown as a footnote at the end of the page.
+The file name is the web address: `vegan-paella.yaml` opens at `/vegan-paella`. Files starting with `_` are left out. If we cook it differently from the source, say how under `changes`; it is shown as a footnote at the end of the page. If someone else took the photo, credit them under `photo`.
 
 ## Repo secrets
 

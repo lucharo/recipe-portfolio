@@ -1,6 +1,11 @@
 name: Creamy Vegetable Risotto
 source: https://minimalistbaker.com/creamy-vegetable-risotto-30-minutes/
 image: creamy-vegetable-risotto.jpg
+photo:
+  by: Lara604
+  link: https://commons.wikimedia.org/wiki/File:Vegetable_risotto.jpg
+  license: CC BY 2.0
+  terms: https://creativecommons.org/licenses/by/2.0/
 servings: 4
 ingredients:
   - name: warm vegetable stock, made with Marigold bouillon powder and water
