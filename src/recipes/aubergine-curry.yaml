@@ -1,6 +1,11 @@
 name: Aubergine Curry
 source: https://instagram.com/p/CbX5D_BpBMO
 image: auberginecurry.jpg
+photo:
+  by: Vegan Feast Catering
+  link: https://commons.wikimedia.org/wiki/File:Vegan_Madras_Curry_with_Eggplant_(4713706090).jpg
+  license: CC BY 2.0
+  terms: https://creativecommons.org/licenses/by/2.0/
 servings: 3
 ingredients:
 - name: aubergines
