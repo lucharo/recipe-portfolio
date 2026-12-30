@@ -1,13 +1,14 @@
 import { describe, expect, test } from "vitest";
 import { fromPage, fromText } from "./import.ts";
 
-/** Tries again when it is slow, since the computer may be busy. A bad pattern is slow every time. */
+/** Counts only this program's own work, since the computer may be busy. A bad pattern is slow every time. */
 const fastest = (run: () => void) => {
   let best = Infinity;
   for (let i = 0; i < 3 && best >= 1000; i++) {
-    const start = performance.now();
+    const start = process.cpuUsage();
     run();
-    best = Math.min(best, performance.now() - start);
+    const { user, system } = process.cpuUsage(start);
+    best = Math.min(best, (user + system) / 1000);
   }
   return best;
 };
