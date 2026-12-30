@@ -16,6 +16,8 @@ export interface Recipe {
   ingredients: Ingredient[];
   methods: string[];
   notes?: string[];
+  /** What we changed from the source recipe. */
+  changes?: string[];
   creator?: string | null;
   deleted?: boolean;
 }
