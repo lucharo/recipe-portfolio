@@ -2154,6 +2154,189 @@
         "If not using babycorn, feel free to replace babycorn for more mushrooms",
         "I like to cook the soup and noodles separately to have the option to have the soup on its own or with noodles"
       ]
+    },
+    {
+      "name": "Vegan Paella",
+      "source": "https://recetasveganas.net/recipes/paella-verduras-tradicional-vegana",
+      "image": "vegan-paella.jpg",
+      "servings": 4,
+      "ingredients": [
+        {
+          "name": "garlic, thinly sliced",
+          "quantity": 1,
+          "unit": "clove",
+          "steps": [
+            1,
+            2
+          ]
+        },
+        {
+          "name": "small onion, finely chopped",
+          "quantity": 1,
+          "unit": "",
+          "steps": [
+            1,
+            3
+          ]
+        },
+        {
+          "name": "pepper, diced",
+          "quantity": 0.33,
+          "unit": "",
+          "steps": [
+            1,
+            4
+          ]
+        },
+        {
+          "name": "green beans, trimmed and cut into short lengths",
+          "quantity": 75,
+          "unit": "g",
+          "steps": [
+            1,
+            4
+          ]
+        },
+        {
+          "name": "broad beans, drained",
+          "quantity": 1,
+          "unit": "can",
+          "steps": [
+            1,
+            4
+          ]
+        },
+        {
+          "name": "fake chicken (such as Heura), in small pieces",
+          "quantity": 1,
+          "unit": "pack",
+          "steps": [
+            1,
+            5
+          ]
+        },
+        {
+          "name": "vegetable stock",
+          "quantity": 1100,
+          "unit": "ml",
+          "steps": [
+            1,
+            7
+          ]
+        },
+        {
+          "name": "olive oil, a generous pour",
+          "quantity": 0,
+          "unit": "",
+          "steps": [
+            2,
+            5
+          ]
+        },
+        {
+          "name": "salt, to taste",
+          "quantity": 0,
+          "unit": "",
+          "steps": [
+            2,
+            4
+          ]
+        },
+        {
+          "name": "chopped artichokes, frozen",
+          "quantity": 220,
+          "unit": "g",
+          "steps": [
+            4
+          ]
+        },
+        {
+          "name": "sweet paprika",
+          "quantity": 1,
+          "unit": "pinch",
+          "steps": [
+            5
+          ]
+        },
+        {
+          "name": "crushed tomato, a small splash",
+          "quantity": 0,
+          "unit": "",
+          "steps": [
+            6
+          ]
+        },
+        {
+          "name": "paella seasoning",
+          "quantity": 1,
+          "unit": "sachet",
+          "steps": [
+            7
+          ]
+        },
+        {
+          "name": "water, before the rice",
+          "quantity": 400,
+          "unit": "ml",
+          "steps": [
+            8
+          ]
+        },
+        {
+          "name": "paella rice",
+          "quantity": 500,
+          "unit": "g",
+          "steps": [
+            8
+          ]
+        },
+        {
+          "name": "water, over the rice",
+          "quantity": 150,
+          "unit": "ml",
+          "steps": [
+            9
+          ]
+        },
+        {
+          "name": "lemon, cut into wedges",
+          "quantity": 1,
+          "unit": "",
+          "steps": [
+            12
+          ]
+        },
+        {
+          "name": "rosemary sprigs (optional)",
+          "quantity": 0,
+          "unit": "",
+          "steps": [
+            12
+          ]
+        }
+      ],
+      "methods": [
+        "Get everything ready first. Slice the garlic, finely chop the onion, dice the pepper, trim and cut the green beans, drain the broad beans, cut the fake chicken small and make the stock.",
+        "Put your widest pan on the biggest ring over a medium heat. Add a generous pour of olive oil and two good pinches of salt, then fry the garlic until it just starts to colour.",
+        "Add the onion and cook until lightly golden.",
+        "Turn the heat down to medium-low. Add the artichokes, green beans, broad beans and pepper with a little more salt, and cook slowly, stirring now and then, until softened.",
+        "Back to a medium heat. Stir in the fake chicken and paprika and keep frying, with more oil if the pan looks dry.",
+        "Add just enough crushed tomato to stain the vegetables, then let everything brown a little more.",
+        "Pour in the stock and stir in the paella seasoning. Simmer very gently for 15 minutes.",
+        "Stir in the 400 ml of water, then add the rice and spread it in an even layer across the whole pan.",
+        "Pour the last 150 ml of water evenly over the top. Leave at a gentle simmer for about 15-18 minutes, until the liquid is almost gone. Do not stir. If the pan is wider than the ring, turn it now and then so it cooks evenly.",
+        "Taste the rice. If it is still too firm, sprinkle over a little more water, edges included, and let it soak in without stirring.",
+        "For the crispy bottom (socarrat), wait until there is only a thin film of liquid left, then turn the heat to maximum. When it smells toasted, after 20 seconds to 1 minute, give it 10-15 seconds more and turn it off.",
+        "Cover with a clean cloth and rest for 2 minutes. Serve from the pan with the lemon wedges and rosemary."
+      ],
+      "notes": [
+        "Scaled down from Jenny's paella, which uses 900 g of rice for 7 people on a paella burner. This one is for a normal stove.",
+        "Keep about 200 ml of extra water to hand for step 10.",
+        "Butter beans are closer to the original than broad beans. A frozen paella vegetable mix also works in place of the green beans and broad beans.",
+        "Check that the colouring in the seasoning sachet is vegan.",
+        "Refrigerate leftovers within 2 hours. Reheat in a pan with a splash of stock."
+      ],
+      "creator": "Jenny"
     }
   ]
 }
