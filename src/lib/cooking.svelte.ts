@@ -12,9 +12,11 @@ const isControl = (target: EventTarget | null) =>
 const isTappable = (target: EventTarget | null) =>
   isControl(target) && !(target as Element).closest("[data-step-number]");
 
+type Cookable = Pick<Recipe, "servings" | "ingredients" | "methods">;
+
 /** One person cooking one recipe: how much they are making and which step they are on. */
 export class Cooking {
-  readonly recipe: Recipe;
+  readonly recipe: Cookable;
   /** 2 means twice the recipe. */
   factor = $state(1);
   on = $state(false);
@@ -24,7 +26,7 @@ export class Cooking {
   /** The step under a finger that has not yet been held long enough to jump. */
   holding = $state<number | null>(null);
 
-  constructor(recipe: Recipe) {
+  constructor(recipe: Cookable) {
     this.recipe = recipe;
   }
 
@@ -38,10 +40,11 @@ export class Cooking {
   }
 
   get servings() {
-    return +(this.recipe.servings * this.factor).toFixed(1);
+    return this.recipe.servings && +(this.recipe.servings * this.factor).toFixed(1);
   }
 
   changeServings(by: 1 | -1) {
+    if (!this.recipe.servings || !this.servings) return;
     const servings = by > 0 ? Math.floor(this.servings) + 1 : Math.ceil(this.servings) - 1;
     this.factor = Math.max(1, servings) / this.recipe.servings;
   }

@@ -31,6 +31,14 @@ describe("amounts", () => {
     expect(cooking.servings).toBe(4);
   });
 
+  test("without servings the amounts still scale", () => {
+    const cooking = new Cooking({ ...recipe, servings: null });
+    cooking.changeServings(1);
+    expect([cooking.servings, cooking.factor]).toEqual([null, 1]);
+    cooking.factor = 2;
+    expect([cooking.servings, cooking.amount(rice)]).toEqual([null, 600]);
+  });
+
   test("servings go to the next whole number and stop at 1", () => {
     const cooking = new Cooking(recipe);
     cooking.setAmount(rice, 200);

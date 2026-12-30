@@ -3,5 +3,5 @@
   "compilerOptions": {
     "strict": true
   },
-  "include": ["src", "test", "vite.config.ts"]
+  "include": ["src", "functions", "test", "vite.config.ts"]
 }
