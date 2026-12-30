@@ -2,16 +2,17 @@
 
 ## How does Cooking Mode navigation work?
 
-**Short answer:** Tap the left half of the cooking surface to go back and the right half to advance. Hold a method step for 600 ms to jump directly to it. Moving far enough to scroll cancels either gesture.
+**Short answer:** Tap the left half of the ingredients and method to go back and the right half to go on. Hold a step for 600 ms to jump to it. Moving far enough to scroll cancels either.
 
-The weekly controls guide introduces this contract before cooking starts. Keyboard users can activate navigation controls with Enter or Space and jump to a focused method step.
+On a touch screen the controls are shown before you start, once a week. On a keyboard, use ← and → or Space, Escape to stop, or press Enter on a step number.
 
 ### Sources
 
-- [`Recipe.tsx`](../../src/Recipe.tsx) — interaction, guide, keyboard and accessibility behaviour.
-- [`Recipe.test.tsx`](../../src/Recipe.test.tsx) — navigation, hold, movement-cancellation and guide coverage.
+- [`cooking.svelte.ts`](../../src/lib/cooking.svelte.ts): steps, amounts, taps, holds and keys.
+- [`cooking.test.ts`](../../src/lib/cooking.test.ts): the same, tested.
+- [`guide.ts`](../../src/lib/guide.ts): when the controls are shown.
 
-_Created: 2026-08-26 · Updated: 2026-08-26 · Verified: 2026-08-26 · Scope/version: `main` at `44c15fb`_
+_Created: 2026-08-26 · Updated: 2026-12-30 · Verified: 2026-12-30_
 
 ## Will recipes have dependency and schedule views?
 
@@ -38,23 +39,26 @@ _Created: 2026-08-26 · Updated: 2026-08-26 · Verified: 2026-08-26_
 
 ## Can a timed method step start a timer?
 
-**Short answer:** Proposed. A time shown with a method step should be actionable so the cook can start its timer directly, without adding pressure through estimated completion times for every step.
+**Short answer:** Yes. Tap a time in a step and its timer starts. A range such as 15-18 minutes rings at the shorter time, when you should first look at the food. You can pause it, and tapping the time again after it rings starts it again. Timers keep running when you move to another step or recipe, but not when you close or reload the page.
 
 ### Sources
 
-- [Issue #11](https://github.com/lucharo/recipe-portfolio/issues/11) — timers started from timed recipe steps.
+- [`times.ts`](../../src/lib/times.ts): finds the times in a step.
+- [`timers.svelte.ts`](../../src/lib/timers.svelte.ts): runs and rings them.
+- [Issue #11](https://github.com/lucharo/recipe-portfolio/issues/11).
 
-_Created: 2026-08-26 · Updated: 2026-08-26 · Verified: 2026-08-26_
+_Created: 2026-08-26 · Updated: 2026-12-30 · Verified: 2026-12-30_
 
-## When should Cooking Mode cross out an ingredient?
+## When does Cooking Mode cross out an ingredient?
 
-**Short answer:** Proposed. An ingredient should retire only after its final use. If onions are used in two sections, they remain active until the second use is complete. Planning can keep a consolidated total while Cooking Mode shows the portion needed by each section.
+**Short answer:** After the last step that uses it. If onions are used in two steps, they stay until the second one is done.
 
 ### Sources
 
-- [Issue #54](https://github.com/lucharo/recipe-portfolio/issues/54) — retire ingredients after their final use.
+- [`cooking.svelte.ts`](../../src/lib/cooking.svelte.ts): `finished`.
+- [Issue #54](https://github.com/lucharo/recipe-portfolio/issues/54).
 
-_Created: 2026-08-26 · Updated: 2026-08-26 · Verified: 2026-08-26_
+_Created: 2026-08-26 · Updated: 2026-12-30 · Verified: 2026-12-30_
 
 ## How will steps represent inputs and produced outputs?
 
@@ -66,3 +70,14 @@ _Created: 2026-08-26 · Updated: 2026-08-26 · Verified: 2026-08-26_
 - [Issue #35](https://github.com/lucharo/recipe-portfolio/issues/35) — dependency graph that can consume the same model.
 
 _Created: 2026-08-26 · Updated: 2026-08-26 · Verified: 2026-08-26_
+
+## Why is every recipe its own page?
+
+**Short answer:** So a recipe can be shared, opened directly and found with the back button. The address is the YAML file's name: `vegan-paella.yaml` opens at `/vegan-paella`. SvelteKit builds all the pages ahead of time, so there is still no server.
+
+### Sources
+
+- [`src/routes/[slug]`](../../src/routes/%5Bslug%5D): the recipe page.
+- [Issue #37](https://github.com/lucharo/recipe-portfolio/issues/37).
+
+_Created: 2026-12-30 · Updated: 2026-12-30 · Verified: 2026-12-30_

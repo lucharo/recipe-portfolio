@@ -1,6 +1,7 @@
 site/
 node_modules/
 build/
+.svelte-kit/
 *.ipynb
 .DS_Store
 .env.local
@@ -20,3 +21,4 @@ public/variants.html
 # finalize job moves the chosen one to public/images/<slug>.jpg and deletes
 # the rest, but if you're running locally, don't commit candidates by accident
 public/images/candidates/
+/public/images/small/

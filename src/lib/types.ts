@@ -1,0 +1,28 @@
+export interface Ingredient {
+  name: string;
+  quantity: number;
+  unit: string;
+  /** Step numbers that use this ingredient, counting from 1. */
+  steps: number[];
+}
+
+export interface Recipe {
+  /** File name without .yaml, and the recipe's web address. */
+  slug: string;
+  name: string;
+  source: string;
+  image: string | null;
+  servings: number;
+  ingredients: Ingredient[];
+  methods: string[];
+  notes?: string[];
+  /** What we changed from the source recipe. */
+  changes?: string[];
+  creator?: string | null;
+  deleted?: boolean;
+}
+
+export type RecipeSummary = Pick<Recipe, "slug" | "name" | "image"> & {
+  ingredients: number;
+  steps: number;
+};

@@ -34,10 +34,8 @@ jobs:
           fetch-depth: 0
       - uses: actions/setup-node@v4
         with:
-          node-version: "20"
+          node-version-file: .node-version
       - run: npm ci
-      - name: Install workflow-only deps (not in package.json to keep the app bundle clean)
-        run: npm install --no-save sharp@^0.33.5
       - name: Pre-flight — short-circuit YouTube URLs (all known transcript endpoints are IP-blocked from GH Actions, so spinning up Claude just to write a polite fallback wastes tokens)
         id: preflight
         env:
@@ -71,7 +69,7 @@ jobs:
                - `youtube.com` / `youtu.be`: the pre-flight step already gated this — if you're running, the issue body contains pasted recipe content (ingredients/methods/etc.). Use the issue body as the source. Do NOT try to fetch the video transcript; it's blocked from CI and the pre-flight will have handled the "no content yet" case already.
                - `instagram.com`: run `curl -sL -A 'Mozilla/5.0 (Macintosh)' "$SOURCE_URL"`. If the HTML is empty or login-walled AND `$INSTAGRAM_SESSIONID` is non-empty, retry with `-b "sessionid=$INSTAGRAM_SESSIONID"`. If you still can't extract a caption/recipe, post a comment on the issue asking Luis to paste the caption/transcript into the issue body, then exit (do not fail).
                - other: use WebFetch.
-            4. Read `src/recipes/_template.yaml` and `src/recipes/the_smoothest_hummus.yaml` as references for the YAML schema.
+            4. Read `src/recipes/_template.yaml` and `src/recipes/the-smoothest-hummus.yaml` as references for the YAML schema.
             5. Write `src/recipes/$SLUG.yaml`:
                - Required: `name`, `source` (the SOURCE_URL), `image: $SLUG.jpg`, `servings`, `ingredients`, `methods`.
                - Optional: `creator` (Instagram handle, YouTube channel, blog author name), `notes`.
@@ -97,7 +95,6 @@ jobs:
 
             - Do NOT open a PR yet — finalize runs after Luis picks a variant.
             - Do NOT modify existing recipes.
-            - Do NOT regenerate `src/recipes.json` — finalize handles that.
             - If any step fails, post the error as an issue comment so Luis can debug.
 
   finalize:
@@ -121,7 +118,7 @@ jobs:
           fetch-depth: 0
       - uses: actions/setup-node@v4
         with:
-          node-version: "20"
+          node-version-file: .node-version
       - run: npm ci
       - uses: anthropics/claude-code-action@v1
         with:
@@ -142,7 +139,7 @@ jobs:
             4. `mv public/images/candidates/$SLUG-$N.jpg public/images/$SLUG.jpg`.
             5. `rm -rf public/images/candidates` (on this branch only).
             6. Confirm `src/recipes/$SLUG.yaml` has `image: $SLUG.jpg` (it should already; fix if not).
-            7. `node generate-recipes-json.ts` to regenerate `src/recipes.json`.
+            7. Run `npm test`. It checks the recipe file (steps, photo, units); fix the file until it passes.
             8. Commit (`Add $NAME`) and push.
             9. Open a PR:
                `gh pr create --base main --head recipe-import/$SLUG --title "Add $NAME" --body "Closes #${{ env.ISSUE_NUMBER }}."`
