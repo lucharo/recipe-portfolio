@@ -39,5 +39,10 @@ methods:
 # deleted: false        # true if the source URL is dead; hides the link in UI
 # changes:              # What we do differently from the source, shown at the end of the page
 #   - 500 g of rice for 4 instead of 900 g for 7   # no full stop: the page adds it
+# photo:                # Only when someone else took it. Crop it square: the credit says "cropped"
+#   by: Their name
+#   link: https://example.com/photo
+#   license: CC BY 4.0
+#   terms: https://creativecommons.org/licenses/by/4.0/
 # notes:
 #   - Stir occasionally or the bottom catches.

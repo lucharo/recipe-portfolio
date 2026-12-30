@@ -24,6 +24,15 @@ describe.each(recipes.map((r) => [r.slug, r] as const))("%s", (slug, recipe) => 
     expect(recipe.image && existsSync(`public/images/${recipe.image}`)).toBe(true);
   });
 
+  test.runIf(recipe.photo)("credits whoever took its photo", () => {
+    expect(recipe.photo).toEqual({
+      by: expect.stringMatching(/\S/),
+      link: expect.stringMatching(/^https:\/\//),
+      license: expect.stringMatching(/\S/),
+      terms: expect.stringMatching(/^https:\/\//),
+    });
+  });
+
   test("links every ingredient to steps that exist", () => {
     const wrong = recipe.ingredients.filter(
       (i) => !i.steps.length || i.steps.some((s) => !Number.isInteger(s) || s < 1 || s > recipe.methods.length),

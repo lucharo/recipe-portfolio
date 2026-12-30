@@ -19,6 +19,8 @@ export interface Recipe {
   notes?: string[];
   /** What we changed from the source recipe. */
   changes?: string[];
+  /** Who took the photo, when it isn't ours. */
+  photo?: { by: string; link: string; license: string; terms: string };
   creator?: string | null;
   deleted?: boolean;
 }
