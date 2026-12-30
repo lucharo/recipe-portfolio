@@ -22,6 +22,6 @@ export const summaries: RecipeSummary[] = recipes.map((r) => ({
   slug: r.slug,
   name: r.name,
   image: r.image,
-  ingredients: r.ingredients.map((i) => i.name),
+  ingredients: r.ingredients.length,
   steps: r.methods.length,
 }));

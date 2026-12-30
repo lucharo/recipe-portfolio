@@ -36,8 +36,6 @@ jobs:
         with:
           node-version-file: .node-version
       - run: npm ci
-      - name: Install workflow-only deps (not in package.json to keep the app bundle clean)
-        run: npm install --no-save sharp@^0.33.5
       - name: Pre-flight — short-circuit YouTube URLs (all known transcript endpoints are IP-blocked from GH Actions, so spinning up Claude just to write a polite fallback wastes tokens)
         id: preflight
         env:

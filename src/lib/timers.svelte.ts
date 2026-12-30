@@ -1,4 +1,4 @@
-export interface Timer {
+interface Timer {
   id: number;
   label: string;
   endsAt: number;

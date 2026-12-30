@@ -23,6 +23,6 @@ export interface Recipe {
 }
 
 export type RecipeSummary = Pick<Recipe, "slug" | "name" | "image"> & {
-  ingredients: string[];
+  ingredients: number;
   steps: number;
 };

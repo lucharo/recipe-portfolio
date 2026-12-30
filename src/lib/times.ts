@@ -1,4 +1,4 @@
-export interface TextPart {
+interface TextPart {
   text: string;
   /** Set when this part is a time you can start a timer for. */
   seconds?: number;

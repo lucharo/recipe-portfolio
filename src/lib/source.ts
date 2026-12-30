@@ -1,6 +1,6 @@
 import type { Recipe } from "./types.ts";
 
-export interface SourceLabel {
+interface SourceLabel {
   text: string;
   link: string | null;
 }

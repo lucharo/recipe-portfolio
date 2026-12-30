@@ -141,7 +141,29 @@ describe("moving between steps", () => {
     expect(menu()).toBe(true);
   });
 
-  test("arrow keys, Space and Escape work, but not while typing or on a button", () => {
+  test("the first tap after typing an amount puts the keyboard away and stays on the step", () => {
+    const input = surface.appendChild(document.createElement("input"));
+    input.focus();
+    tap(surface, 900);
+    expect([cooking.step, document.activeElement === input]).toEqual([1, false]);
+    tap(surface, 900);
+    expect(cooking.step).toBe(2);
+  });
+
+  test("the right mouse button does nothing", () => {
+    surface.dispatchEvent(new PointerEvent("pointerdown", { bubbles: true, clientX: 900, isPrimary: true, button: 2 }));
+    pointer("pointerup", surface, 900);
+    expect(cooking.step).toBe(1);
+  });
+
+  test("a finger on a step's number belongs to the step", () => {
+    const number = third().appendChild(document.createElement("button"));
+    number.dataset.stepNumber = "";
+    tap(number, 900);
+    expect(cooking.step).toBe(2);
+  });
+
+  test("arrows and Escape always work, Space not on a button, and no key while typing", () => {
     const press = (key: string, target: Element = document.body) => {
       const event = new KeyboardEvent("keydown", { key, bubbles: true, cancelable: true });
       target.addEventListener("keydown", (e) => cooking.onKeydown(e as KeyboardEvent), { once: true });
@@ -154,6 +176,10 @@ describe("moving between steps", () => {
     expect(cooking.step).toBe(2);
     press(" ", surface.querySelector("button")!);
     expect(cooking.step).toBe(2);
+    press("ArrowRight", surface.querySelector("button")!);
+    expect(cooking.step).toBe(3);
+    press("ArrowLeft", surface.appendChild(document.createElement("input")));
+    expect(cooking.step).toBe(3);
     press("Escape");
     expect(cooking.on).toBe(false);
   });

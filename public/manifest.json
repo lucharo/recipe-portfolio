@@ -1,9 +1,15 @@
 {
-    "short_name": "Recipe Portfolio",
-    "name": "Amazing Recipe Portfolio",
-    "start_url": ".",
-    "display": "standalone",
-    "theme_color": "#000000",
-    "background_color": "#ffffff"
-  }
-  
+  "short_name": "Recipes",
+  "name": "Luis's recipes",
+  "start_url": "/",
+  "display": "standalone",
+  "theme_color": "#f8f3e8",
+  "background_color": "#f8f3e8",
+  "icons": [
+    {
+      "src": "/cookbook.png",
+      "type": "image/png",
+      "sizes": "920x981"
+    }
+  ]
+}

@@ -8,6 +8,10 @@ const MOVE_TOLERANCE_PX = 12;
 const isControl = (target: EventTarget | null) =>
   target instanceof Element && !!target.closest("button, a, input, select, textarea");
 
+/** Step numbers are buttons for the keyboard only. Under a finger they are part of the step. */
+const isTappable = (target: EventTarget | null) =>
+  isControl(target) && !(target as Element).closest("[data-step-number]");
+
 /** One person cooking one recipe: how much they are making and which step they are on. */
 export class Cooking {
   readonly recipe: Recipe;
@@ -15,6 +19,8 @@ export class Cooking {
   factor = $state(1);
   on = $state(false);
   step = $state(1);
+  /** The step under the mouse, to show what it uses before you start. */
+  hovered = $state<number | null>(null);
   /** The step under a finger that has not yet been held long enough to jump. */
   holding = $state<number | null>(null);
 
@@ -26,16 +32,18 @@ export class Cooking {
     return this.recipe.methods.length;
   }
 
+  /** The step whose ingredients stand out. */
+  get shown() {
+    return this.on ? this.step : this.hovered;
+  }
+
   get servings() {
     return +(this.recipe.servings * this.factor).toFixed(1);
   }
 
-  setServings(servings: number) {
-    this.factor = Math.max(1, servings) / this.recipe.servings;
-  }
-
   changeServings(by: 1 | -1) {
-    this.setServings(by > 0 ? Math.floor(this.servings) + 1 : Math.ceil(this.servings) - 1);
+    const servings = by > 0 ? Math.floor(this.servings) + 1 : Math.ceil(this.servings) - 1;
+    this.factor = Math.max(1, servings) / this.recipe.servings;
   }
 
   amount(ingredient: Ingredient) {
@@ -47,8 +55,8 @@ export class Cooking {
     if (ingredient.quantity > 0 && amount > 0) this.factor = amount / ingredient.quantity;
   }
 
-  usedIn(ingredient: Ingredient, step = this.step) {
-    return ingredient.steps.includes(step);
+  inUse(ingredient: Ingredient) {
+    return this.shown !== null && ingredient.steps.includes(this.shown);
   }
 
   /** True once every step that needs the ingredient is behind you. */
@@ -74,7 +82,9 @@ export class Cooking {
   previous = () => this.go(this.step - 1);
 
   onKeydown = (event: KeyboardEvent) => {
-    if (!this.on || event.defaultPrevented || isControl(event.target)) return;
+    if (!this.on || event.defaultPrevented || event.target instanceof HTMLInputElement) return;
+    // Space presses the button that has the focus. The arrows and Escape are free.
+    if (event.key === " " && isControl(event.target)) return;
     if (event.key === "ArrowRight" || event.key === " ") this.next();
     else if (event.key === "ArrowLeft") this.previous();
     else if (event.key === "Escape") this.stop();
@@ -93,7 +103,9 @@ export class Cooking {
     };
 
     const down = (e: PointerEvent) => {
-      if (!this.on || !e.isPrimary || isControl(e.target)) return;
+      if (!this.on || !e.isPrimary || e.button !== 0 || isTappable(e.target)) return;
+      // The first tap after typing an amount only puts the keyboard away.
+      if (document.activeElement instanceof HTMLInputElement) return document.activeElement.blur();
       const step = Number((e.target as Element).closest<HTMLElement>("[data-step]")?.dataset.step);
       const current: NonNullable<typeof press> = { id: e.pointerId, x: e.clientX, y: e.clientY, jumped: false };
       press = current;
@@ -123,7 +135,7 @@ export class Cooking {
 
     // A long press on a step must not open the browser's text menu.
     const menu = (e: Event) => {
-      if (this.on && !isControl(e.target)) e.preventDefault();
+      if (this.on && !isTappable(e.target)) e.preventDefault();
     };
 
     const off = [
