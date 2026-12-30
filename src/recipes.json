@@ -2162,7 +2162,7 @@
       "servings": 4,
       "ingredients": [
         {
-          "name": "garlic, thinly sliced",
+          "name": "garlic",
           "quantity": 1,
           "unit": "clove",
           "steps": [
@@ -2171,7 +2171,7 @@
           ]
         },
         {
-          "name": "small onion, finely chopped",
+          "name": "small onion",
           "quantity": 1,
           "unit": "",
           "steps": [
@@ -2180,7 +2180,7 @@
           ]
         },
         {
-          "name": "pepper, diced",
+          "name": "pepper",
           "quantity": 0.33,
           "unit": "",
           "steps": [
@@ -2189,7 +2189,7 @@
           ]
         },
         {
-          "name": "green beans, trimmed and cut into short lengths",
+          "name": "green beans",
           "quantity": 75,
           "unit": "g",
           "steps": [
@@ -2198,7 +2198,7 @@
           ]
         },
         {
-          "name": "broad beans, drained",
+          "name": "broad beans",
           "quantity": 1,
           "unit": "can",
           "steps": [
@@ -2207,7 +2207,7 @@
           ]
         },
         {
-          "name": "fake chicken (such as Heura), in small pieces",
+          "name": "fake chicken (e.g. Heura)",
           "quantity": 1,
           "unit": "pack",
           "steps": [
@@ -2220,12 +2220,11 @@
           "quantity": 1100,
           "unit": "ml",
           "steps": [
-            1,
             7
           ]
         },
         {
-          "name": "olive oil, a generous pour",
+          "name": "olive oil",
           "quantity": 0,
           "unit": "",
           "steps": [
@@ -2234,7 +2233,7 @@
           ]
         },
         {
-          "name": "salt, to taste",
+          "name": "salt",
           "quantity": 0,
           "unit": "",
           "steps": [
@@ -2243,7 +2242,7 @@
           ]
         },
         {
-          "name": "chopped artichokes, frozen",
+          "name": "frozen artichokes",
           "quantity": 220,
           "unit": "g",
           "steps": [
@@ -2251,7 +2250,7 @@
           ]
         },
         {
-          "name": "sweet paprika",
+          "name": "paprika",
           "quantity": 1,
           "unit": "pinch",
           "steps": [
@@ -2259,7 +2258,7 @@
           ]
         },
         {
-          "name": "crushed tomato, a small splash",
+          "name": "crushed tomato",
           "quantity": 0,
           "unit": "",
           "steps": [
@@ -2275,7 +2274,7 @@
           ]
         },
         {
-          "name": "water, first measure (before the rice)",
+          "name": "water",
           "quantity": 400,
           "unit": "ml",
           "steps": [
@@ -2291,7 +2290,7 @@
           ]
         },
         {
-          "name": "water, second measure (over the rice)",
+          "name": "water (for the top)",
           "quantity": 150,
           "unit": "ml",
           "steps": [
@@ -2299,7 +2298,7 @@
           ]
         },
         {
-          "name": "lemon, cut into wedges",
+          "name": "lemon",
           "quantity": 1,
           "unit": "",
           "steps": [
@@ -2307,7 +2306,7 @@
           ]
         },
         {
-          "name": "rosemary sprigs (optional)",
+          "name": "rosemary (optional)",
           "quantity": 0,
           "unit": "",
           "steps": [
@@ -2316,25 +2315,24 @@
         }
       ],
       "methods": [
-        "Get everything ready first. Slice the garlic, finely chop the onion, dice the pepper, trim and cut the green beans, drain the broad beans, cut the fake chicken small and make the stock.",
-        "Put your widest pan on the biggest ring over a medium heat. Add a generous pour of olive oil and two good pinches of salt, then fry the garlic until it just starts to colour.",
+        "Slice the garlic, dice the onion, pepper and fake chicken, chop the green beans and drain the broad beans.",
+        "Heat a generous pour of olive oil in a wide pan on a medium heat. Add the garlic and some salt and fry until it starts to colour.",
         "Add the onion and cook until lightly golden.",
-        "Turn the heat down to medium-low. Add the artichokes, green beans, broad beans and pepper with a little more salt, and cook slowly, stirring now and then, until softened.",
-        "Back to a medium heat. Stir in the fake chicken and paprika and keep frying, with more oil if the pan looks dry.",
-        "Add just enough crushed tomato to stain the vegetables, then let everything brown a little more.",
-        "Pour in the stock and stir in the paella seasoning. Simmer very gently for 15 minutes.",
-        "Stir in the first measure of water, then add the rice and spread it in an even layer across the whole pan.",
-        "Pour the second measure of water evenly over the top. Leave at a gentle simmer for about 15-18 minutes, until the liquid is almost gone. Do not stir. If the pan is wider than the ring, turn it now and then so it cooks evenly.",
-        "Taste the rice. If it is still too firm, sprinkle over a little more water, edges included, and let it soak in without stirring.",
-        "For the crispy bottom (socarrat), wait until there is only a thin film of liquid left, then turn the heat to maximum. When it smells toasted, after 20 seconds to 1 minute, give it 10-15 seconds more and turn it off.",
-        "Cover with a clean cloth and rest for 2 minutes. Serve from the pan with the lemon wedges and rosemary."
+        "Lower the heat. Add the artichokes, green beans, broad beans and pepper with a bit more salt and cook until soft.",
+        "Bring back to a medium heat. Add the fake chicken and paprika and keep frying.",
+        "Add a splash of crushed tomato and let everything brown a bit more.",
+        "Add the stock and paella seasoning and simmer gently for 15 minutes.",
+        "Add the water, then the rice, and spread it out evenly.",
+        "Pour the rest of the water on top. Simmer for 15-18 minutes until it's almost dry. Don't stir!",
+        "Taste the rice. If it's still hard, add a bit more water and let it soak in.",
+        "For the crispy bottom (socarrat), turn the heat to max for about a minute, until it smells toasted.",
+        "Cover with a cloth and rest for 2 minutes. Serve with lemon and rosemary."
       ],
       "notes": [
-        "Scaled down from Jenny's paella, which uses 900 g of rice for 7 people on a paella burner. This one is for a normal stove.",
-        "Keep a little extra water to hand for step 10, about 200 ml for 4 servings.",
-        "Butter beans are closer to the original than broad beans. A frozen paella vegetable mix also works in place of the green beans and broad beans.",
-        "Check that the colouring in the seasoning sachet is vegan.",
-        "Refrigerate leftovers within 2 hours. Reheat in a pan with a splash of stock."
+        "Use your widest pan on the biggest ring. Turn the pan now and then if it's wider than the ring.",
+        "Keep some extra water to hand, about 200 ml for 4.",
+        "Butter beans are closer to the original than broad beans. A frozen paella veg mix works too.",
+        "Check that the seasoning is vegan."
       ],
       "creator": "Jenny"
     }
