@@ -16,6 +16,7 @@ export const sourceLabel = (recipe: Pick<Recipe, "source" | "creator" | "deleted
   let where = "source";
   let who = recipe.creator?.trim() || null;
   let link: string | null = null;
+  if (!recipe.source) return { text: who ?? "", link };
   try {
     const url = new URL(recipe.source);
     if (url.protocol === "https:" || url.protocol === "http:") link = url.href;

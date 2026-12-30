@@ -18,6 +18,7 @@
     web more broadly, all tested and cooked on a recurrent basis. built to make it easier to keep
     cooking them and to share them with others.
   </p>
+  <p class="yours"><a href={resolve("/import")}>cook a recipe of your own</a></p>
 
   <div class="bar">
     <h2>recipes</h2>
@@ -51,6 +52,8 @@
   h1 { font-size: clamp(28px, 4vw, 40px); line-height: 1.15; letter-spacing: -0.01em; margin-bottom: 12px; }
   h1 span { color: var(--accent); }
   .about { max-width: 680px; color: var(--fg-2); }
+  .yours { margin-top: 4px; color: var(--fg-2); }
+  .yours a { display: inline-flex; align-items: center; min-height: 44px; }
 
   .bar { display: flex; align-items: center; gap: 4px; margin: 30px 0 20px; padding-bottom: 6px; border-bottom: 1px dashed var(--rule); }
   .bar h2 { font-size: 15px; }
