@@ -22,3 +22,5 @@ public/variants.html
 # the rest, but if you're running locally, don't commit candidates by accident
 public/images/candidates/
 /public/images/small/
+# local runs of the link reader
+.wrangler/
