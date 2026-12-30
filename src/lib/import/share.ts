@@ -31,10 +31,14 @@ const fits = ({ ingredients, methods, check }: ImportedRecipe) =>
 
 export const isShared = (hash: string) => hash.startsWith("r.");
 
+/** The recipe part of a link that was made here, so a pasted one is opened here and not sent to our reader. */
+export const sharedIn = (link: string): string | null => link.match(/^[^#]*\/import\/?#(r\..*)$/)?.[1] ?? null;
+
 /** The recipe itself as the end of a link, or null when it is too long for one. */
 export const pack = async (recipe: ImportedRecipe): Promise<string | null> => {
-  if (!fits(recipe)) return null;
-  const bytes = await pass(JSON.stringify(recipe), new CompressionStream("deflate-raw"), LONGEST);
+  const json = new TextEncoder().encode(JSON.stringify(recipe));
+  if (!fits(recipe) || json.length > MAX_INPUT) return null;
+  const bytes = await pass(json, new CompressionStream("deflate-raw"), LONGEST);
   const text = bytes && btoa(Array.from(bytes, (byte) => String.fromCharCode(byte)).join(""));
   return text && `r.${text.replaceAll("+", "-").replaceAll("/", "_").replace(/=+$/, "")}.r`;
 };

@@ -7,7 +7,7 @@
   import RecipeView from "#lib/RecipeView.svelte";
   import type { ImportedRecipe } from "#lib/import/import.ts";
   import { linkIn, problemWords, readLink } from "#lib/import/link.ts";
-  import { isShared, pack, unpack } from "#lib/import/share.ts";
+  import { isShared, pack, sharedIn, unpack } from "#lib/import/share.ts";
   import { shelf } from "#lib/import/shelf.svelte.ts";
   import { readEdited, readRecipe, toText } from "#lib/import/text.ts";
 
@@ -102,6 +102,11 @@
     if (!link) {
       problem = `We could not tell which part is which. ${HOW}`;
       return;
+    }
+    const end = sharedIn(link);
+    if (end) {
+      text = "";
+      return void goto(`${resolve("/import")}#${end}`);
     }
     reading = true;
     const result = await readLink(link);

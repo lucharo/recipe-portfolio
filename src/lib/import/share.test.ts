@@ -1,7 +1,7 @@
 import { expect, test } from "vitest";
 import { recipes } from "../server/recipes.ts";
 import type { ImportedRecipe } from "./import.ts";
-import { isShared, pack, unpack } from "./share.ts";
+import { isShared, pack, sharedIn, unpack } from "./share.ts";
 
 const soup: ImportedRecipe = {
   name: "Crème de poireaux 🥣",
@@ -35,8 +35,10 @@ test("every recipe here fits in a link that apps do not cut", async () => {
 
 test("a recipe too long for a link is not packed", async () => {
   // Random, so it does not get shorter.
-  const methods = Array.from({ length: 4000 }, () => Math.random().toString(36));
-  expect(await pack({ ...soup, methods })).toBeNull();
+  const step = () => Array.from({ length: 20 }, () => Math.random().toString(36)).join(" ");
+  expect(await pack({ ...soup, methods: Array.from({ length: 200 }, step) })).toBeNull();
+  // Three bytes a letter, so it is short packed and more than we unpack.
+  expect(await pack({ ...soup, methods: Array(200).fill("汁".repeat(5000)) })).toBeNull();
 });
 
 test("a link that is cut short, broken or not a recipe opens nothing", async () => {
@@ -64,4 +66,13 @@ test("a link with more in it than a recipe can have opens nothing", async () => 
 
   const most = { ...soup, methods: Array(200).fill("Mix."), ingredients: Array(200).fill(leeks), check: Array(200).fill("Look.") };
   expect(await unpack((await pack(most))!)).toEqual(most);
+});
+
+test.each([
+  ["https://cook.luischav.es/import#r.abc.r", "r.abc.r"],
+  ["http://localhost:4190/import/#r.abc", "r.abc"],
+  ["https://cook.luischav.es/import#k3j2", null],
+  ["https://example.com/soup#r.abc.r", null],
+])("the recipe in %s is %s", (link, end) => {
+  expect(sharedIn(link)).toBe(end);
 });
