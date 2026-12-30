@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-theme="light" data-view="grid">
+<html lang="en" data-theme="light" data-view="grid" data-units="metric">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
@@ -9,7 +9,7 @@
     <script>
       // Before the first paint, so a saved choice never flashes.
       try {
-        for (const name of ["theme", "view"]) {
+        for (const name of ["theme", "view", "units"]) {
           const saved = localStorage.getItem(name);
           if (saved) document.documentElement.dataset[name] = saved;
         }

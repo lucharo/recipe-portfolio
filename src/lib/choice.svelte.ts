@@ -1,4 +1,5 @@
 import { browser } from "$app/env";
+import type { Units } from "./units.ts";
 
 /** A choice such as dark mode. It lives on <html> for the styles, where app.html puts it
  *  before the first paint, and in the browser's storage for the next visit. */
@@ -28,3 +29,4 @@ class Choice<T extends string> {
 
 export const theme = new Choice<"light" | "dark">("theme", "light");
 export const view = new Choice<"grid" | "list">("view", "grid");
+export const units = new Choice<Units>("units", "metric");
