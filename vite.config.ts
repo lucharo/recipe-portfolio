@@ -1,0 +1,14 @@
+import adapter from "@sveltejs/adapter-static";
+import { sveltekit } from "@sveltejs/kit/vite";
+import { defineConfig } from "vitest/config";
+
+export default defineConfig({
+  plugins: [
+    sveltekit({
+      compilerOptions: { runes: true },
+      // Cloudflare Pages serves build/ and shows 404.html for unknown addresses.
+      adapter: adapter({ pages: "build", assets: "build", fallback: "404.html" }),
+      files: { assets: "public" },
+    }),
+  ],
+});

@@ -1,6 +1,7 @@
 site/
 node_modules/
 build/
+.svelte-kit/
 *.ipynb
 .DS_Store
 .env.local

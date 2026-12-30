@@ -1,18 +1,7 @@
 {
+  "extends": "$app/tsconfig",
   "compilerOptions": {
-    "target": "ES5",
-    "module": "commonjs",
-    "moduleResolution": "node",
-    "resolveJsonModule": true,
-    "allowSyntheticDefaultImports": true,
-    "allowJs": true,
-    "jsx": "react",
-    "sourceMap": true,
-    "outDir": "./generated",
-    "strict": true,
-    "noImplicitReturns": true,
-    "noFallthroughCasesInSwitch": true,
-    "forceConsistentCasingInFileNames": true
+    "strict": true
   },
-  "include": ["./src/**.*"],
+  "include": ["src", "test", "vite.config.ts"]
 }

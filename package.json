@@ -1,48 +1,33 @@
 {
-  "homepage": "https://cook.luischav.es",
   "name": "recipe-portfolio",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "private": true,
-  "dependencies": {
-    "@cooklang/cooklang-ts": "^1.2.5",
-    "react": "^18.2.0",
-    "react-dom": "^18.2.0",
-    "web-vitals": "^3.5.2"
+  "type": "module",
+  "engines": {
+    "node": ">=22.17"
+  },
+  "imports": {
+    "#lib/*": "./src/lib/*"
   },
   "scripts": {
-    "prestart": "node generate-recipes-json.ts",
-    "start": "react-scripts start",
-    "prebuild": "node generate-recipes-json.ts",
+    "dev": "vite dev",
+    "build": "vite build",
     "postbuild": "git rev-parse --short HEAD > build/commit.txt",
-    "build": "react-scripts build",
-    "test": "react-scripts test"
-  },
-  "eslintConfig": {
-    "extends": [
-      "react-app",
-      "react-app/jest"
-    ]
-  },
-  "browserslist": {
-    "production": [
-      ">0.2%",
-      "not dead",
-      "not op_mini all"
-    ],
-    "development": [
-      "last 1 chrome version",
-      "last 1 firefox version",
-      "last 1 safari version"
-    ]
+    "preview": "vite preview",
+    "check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",
+    "test": "vitest run"
   },
   "devDependencies": {
-    "@babel/plugin-proposal-private-property-in-object": "^7.21.11",
-    "@testing-library/jest-dom": "^6.4.2",
-    "@types/jest": "28.1.8",
-    "@types/react": "^18.2.0",
-    "@types/react-dom": "^18.2.19",
-    "eslint-config-react-app": "^7.0.1",
-    "js-yaml": "^4.1.0",
-    "react-scripts": "*"
+    "@sveltejs/adapter-static": "^4.0.2",
+    "@sveltejs/kit": "^3.7.0",
+    "@sveltejs/vite-plugin-svelte": "^7.4.0",
+    "@types/js-yaml": "^4.0.9",
+    "js-yaml": "^5.6.2",
+    "jsdom": "^31.3.0",
+    "svelte": "^5.63.1",
+    "svelte-check": "^4.8.2",
+    "typescript": "^6.0.3",
+    "vite": "^8.4.6",
+    "vitest": "^5.1.2"
   }
 }

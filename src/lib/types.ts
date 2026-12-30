@@ -2,10 +2,13 @@ export interface Ingredient {
   name: string;
   quantity: number;
   unit: string;
+  /** Step numbers that use this ingredient, counting from 1. */
   steps: number[];
 }
 
 export interface Recipe {
+  /** File name without .yaml, and the recipe's web address. */
+  slug: string;
   name: string;
   source: string;
   image: string | null;
@@ -17,17 +20,7 @@ export interface Recipe {
   deleted?: boolean;
 }
 
-export interface RecipeDB {
-  recipes: Recipe[];
-}
-
-export type Theme = "light" | "dark";
-
-export type ViewMode = "grid" | "list";
-
-export interface AppState {
-  route: "gallery" | "recipe";
-  slug: string | null;
-  theme: Theme;
-  viewMode: ViewMode;
-}
+export type RecipeSummary = Pick<Recipe, "slug" | "name" | "image"> & {
+  ingredients: string[];
+  steps: number;
+};
