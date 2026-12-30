@@ -77,7 +77,6 @@ npx wrangler pages dev build
 
 ### Limit per visitor
 
-There is none yet. The page asks only for its own visitors, but a script can still call `/api/read` as often as it likes. Either of these adds a limit, and both need a change in the Cloudflare account:
+A rate limiting rule in Cloudflare (on the domain, under Security rules) allows 5 calls to `/api/read` in 10 seconds from one IP address, then answers 429 for 10 seconds. The free plan has one such rule and fixes both times.
 
-- **A rate limiting rule**, with no code: on the domain, under Security rules, match the path `/api/read` and count by IP address. It does not cover the project's `pages.dev` address.
-- **A Worker with a [rate limit binding](https://developers.cloudflare.com/workers/runtime-apis/bindings/rate-limit/)**, connected to the Pages project as a service binding. Pages does not list that binding as one it supports itself. `functions/api/read.ts` marks where to ask it, with the visitor's `CF-Connecting-IP`, and should answer 429 when it says no.
+It does not cover the project's `pages.dev` address. A Worker with a [rate limit binding](https://developers.cloudflare.com/workers/runtime-apis/bindings/rate-limit/), connected to the Pages project as a service binding, would.

@@ -11,6 +11,7 @@ export const PROBLEMS = {
   "not-a-page": "That link is a file, not a web page.",
   "no-recipe": "We opened the page but found no recipe on it.",
   offline: "We could not get through. Check your connection and try again.",
+  "too-many": "Too many links at once. Wait a few seconds and try again.",
   unavailable: "Reading links is not working right now.",
 } as const;
 
