@@ -6,6 +6,7 @@ The recipes we cook at home, at [cook.luischav.es](https://cook.luischav.es). Th
 - Cooking Mode takes you through it step by step. Tap the right side to go on, the left side to go back, or hold a step to jump to it.
 - Tap a time in a step to start a timer.
 - Type the amount you have and the rest scales to match.
+- [Paste a recipe of your own](https://cook.luischav.es/import), or a link to one, and cook it the same way. It stays in your browser.
 
 ## Run it
 
@@ -20,12 +21,12 @@ npm run dev
 
 ## How it is built
 
-[SvelteKit](https://svelte.dev/docs/kit) turns each file in `src/recipes/` into a static page, and Cloudflare Pages serves them. There is no server and no database.
+[SvelteKit](https://svelte.dev/docs/kit) turns each file in `src/recipes/` into a static page, and Cloudflare Pages serves them. There is no database. The only code on a server is `functions/api/read.ts`, which opens a link someone pastes and sends back the recipe it finds.
 
 - `src/recipes/`: one YAML file per recipe. The file name is its web address.
 - `public/images/`: the photos.
 - `src/routes/`: the pages.
-- `src/lib/`: amounts, times, timers and Cooking Mode, with their tests.
+- `src/lib/`: amounts, times, timers and Cooking Mode, with their tests. `src/lib/import/` reads pasted recipes.
 - [`docs/faq/`](docs/faq/README.md): how things work and why.
 
 To add a recipe, see [CONTRIBUTING.md](CONTRIBUTING.md).
