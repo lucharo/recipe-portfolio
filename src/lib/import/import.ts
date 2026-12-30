@@ -23,7 +23,7 @@ interface Parts {
 }
 
 // 2 MB of plain letters.
-const MAX_INPUT = 2_000_000;
+export const MAX_INPUT = 2_000_000;
 const MAX_PAGE_LINES = 20_000;
 const MAX_LINES = 200;
 const MAX_STEP = 5000;
@@ -39,7 +39,7 @@ const SERVES = [
   /\b(\d{1,3})(?: ?(?:-|–|to|a) ?(\d{1,3}))? ?\(?(?:servings?|portions?|people|persons?|raciones|porciones|personas|comensales)\b/,
 ];
 
-const servingsIn = (text: string): Parts["servings"] | null => {
+export const servingsIn = (text: string): Parts["servings"] | null => {
   const line = fold(text.slice(0, 300));
   for (const pattern of SERVES) {
     const [, low, high] = pattern.exec(line) ?? [];
@@ -51,7 +51,8 @@ const servingsIn = (text: string): Parts["servings"] | null => {
   return null;
 };
 
-const finish = (parts: Parts, source: string | null, creator: string | null): ImportedRecipe => {
+/** Turns lines into a recipe, with notes on what to check. */
+export const finish = (parts: Parts, source: string | null, creator: string | null): ImportedRecipe => {
   const check: string[] = [];
   const lines = parts.ingredients.map((line) => clean(line)).filter((line) => /[\p{L}\p{N}]/u.test(line));
   const steps = parts.steps.map((line) => clean(line)).filter((line) => /[\p{L}\p{N}]/u.test(line));
@@ -431,7 +432,7 @@ const fromData = (recipe: Data): Parts => {
   };
 };
 
-const webAddress = (url: string): string | null => {
+export const webAddress = (url: string): string | null => {
   try {
     const { protocol, href } = new URL(url);
     return protocol === "https:" || protocol === "http:" ? href : null;
