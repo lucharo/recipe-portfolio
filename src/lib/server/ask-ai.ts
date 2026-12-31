@@ -149,9 +149,9 @@ const toRecipe = (answer: Answer, pasted: string): ImportedRecipe | null => {
 
   // Without a title or servings the recipe says that we could not find them.
   const name = isIn(answer.title) ? clean(answer.title) : "";
-  // "for like four people"
-  const people = spellNumber(answer.servings.trim().replace(/^(?:(?:serves|for|para|like|about|around|unos|unas) )+/i, ""));
-  const servings = (isIn(answer.servings) && servingsIn(`serves ${people}`)) || { number: null };
+  // "for like four people", "It feeds four."
+  const people = answer.servings.trim().replace(/^(?:(?:it|this|serves|feeds|enough|for|para|like|about|around|unos|unas) )+|\.$/gi, "");
+  const servings = (isIn(answer.servings) && servingsIn(`serves ${spellNumber(`${people} people`)}`)) || { number: null };
   const recipe = finish({ name, servings, ingredients: ingredients.map(spellNumber), steps, groups: [], check: [] }, null, null);
   return { ...recipe, check: [...check, ...recipe.check] };
 };

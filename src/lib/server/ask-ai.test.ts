@@ -226,6 +226,8 @@ describe("what it says is compared with the text", () => {
   test.each([
     ["for 2", 2],
     ["for like four people", 4],
+    ["It feeds four.", 4],
+    ["enough for two or three", null],
     ["para 6 personas", 6],
     ["makes 12 cookies", null],
   ])("servings: %s", async (servings, number) => {
