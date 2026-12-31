@@ -29,6 +29,8 @@ export const readLink = async (url: string, get: typeof fetch = fetch): Promise<
   } catch (error) {
     return error instanceof DOMException && error.name === "TimeoutError" ? "slow" : "offline";
   }
+  // Cloudflare's own answer, from the limit per visitor.
+  if (response.status === 429) return "too-many";
   try {
     const { recipe, error } = await response.json();
     return asRecipe(recipe) ?? (Object.hasOwn(PROBLEMS, error) ? (error as Problem) : "unavailable");
@@ -41,5 +43,5 @@ export const readLink = async (url: string, get: typeof fetch = fetch): Promise<
 export const problemWords = (problem: Problem, url: string): string => {
   const { text } = sourceLabel({ source: url });
   const site = ["Instagram", "YouTube", "TikTok"].find((name) => text.endsWith(name));
-  return site && !["offline", "unavailable"].includes(problem) ? `${PROBLEMS[problem]} ${site} often blocks this.` : PROBLEMS[problem];
+  return site && !["offline", "too-many", "unavailable"].includes(problem) ? `${PROBLEMS[problem]} ${site} often blocks this.` : PROBLEMS[problem];
 };

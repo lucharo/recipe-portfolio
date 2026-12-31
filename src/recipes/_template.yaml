@@ -15,6 +15,7 @@ servings: 4                         # Integer
 # Each ingredient lists the 1-indexed step numbers it appears in. The
 # mapping shows and crosses out ingredients while cooking.
 # Use clean names: `chickpeas`, not `of chickpeas`.
+# Write metric, and prefer a plain count (2 medium onions) to cups or grams.
 ingredients:
   - name: onion
     quantity: 1.0

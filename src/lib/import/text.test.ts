@@ -45,7 +45,7 @@ describe.each(recipes.map((recipe) => [recipe.slug, recipe] as const))("%s", (_,
     // "1 pinch paprika" has no unit we know, so the word joins the name: compare what a person sees.
     // It also reads "2 cloves" as the unit "clove".
     const seen = (list: typeof ingredients) =>
-      list.map((i) => [i.quantity, `${i.unit} ${i.name}`.trim().replace(/^(can|clove|handful)s /, "$1 ").replace("grams of", "g")]);
+      list.map((i) => [i.quantity, `${i.unit} ${i.name}`.trim().replace(/^(can|clove|handful)s /, "$1 ")]);
     expect(seen(read.ingredients)).toEqual(seen(ingredients));
     expect(readRecipe(toText(read))).toEqual(read);
   });

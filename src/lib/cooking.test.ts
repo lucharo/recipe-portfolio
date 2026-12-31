@@ -39,6 +39,38 @@ describe("amounts", () => {
     expect([cooking.servings, cooking.amount(rice)]).toEqual([null, 600]);
   });
 
+  test("typing what you have counts in the unit shown", () => {
+    const cooking = new Cooking(recipe);
+    cooking.setAmount(stock, 4, "US");
+    expect([cooking.servings, cooking.amount(stock)]).toEqual([8, 1000]);
+    cooking.switchUnit(stock, "US");
+    cooking.setAmount(stock, 250, "US");
+    expect([cooking.servings, cooking.amount(stock)]).toEqual([2, 250]);
+  });
+
+  test("switching one ingredient leaves the others, and switching back returns it", () => {
+    const cooking = new Cooking(recipe);
+    const seen = () => [stock, rice].map((i) => cooking.shownAmount(i, "metric").unit);
+    cooking.switchUnit(rice, "metric");
+    expect(seen()).toEqual(["ml", "oz"]);
+    cooking.switchUnit(rice, "metric");
+    expect(seen()).toEqual(["ml", "g"]);
+  });
+
+  test("scaling and switching in any order give the same numbers", () => {
+    const scaleFirst = new Cooking(recipe);
+    scaleFirst.factor = 3;
+    scaleFirst.switchUnit(rice, "metric");
+    const switchFirst = new Cooking(recipe);
+    switchFirst.switchUnit(rice, "metric");
+    switchFirst.shownAmount(rice, "metric");
+    switchFirst.factor = 3;
+    expect(scaleFirst.shownAmount(rice, "metric")).toEqual({ amount: 2, unit: "lb", size: 453.6 });
+    expect(switchFirst.shownAmount(rice, "metric")).toEqual(scaleFirst.shownAmount(rice, "metric"));
+    for (let i = 0; i < 9; i++) switchFirst.switchUnit(rice, "metric");
+    expect([switchFirst.amount(rice), switchFirst.shownAmount(rice, "metric")]).toEqual([900, { amount: 900, unit: "g", size: 1 }]);
+  });
+
   test("servings go to the next whole number and stop at 1", () => {
     const cooking = new Cooking(recipe);
     cooking.setAmount(rice, 200);

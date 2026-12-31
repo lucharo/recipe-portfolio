@@ -5,12 +5,14 @@
   import Guide from "#lib/Guide.svelte";
   import Icon from "#lib/Icon.svelte";
   import { formatQuantity, parseQuantity } from "#lib/amounts.ts";
+  import { units } from "#lib/choice.svelte.ts";
   import { Cooking, keepAwake } from "#lib/cooking.svelte.ts";
   import { shouldShowGuide } from "#lib/guide.ts";
   import { sourceLabel } from "#lib/source.ts";
   import { splitTimes } from "#lib/times.ts";
   import { timers } from "#lib/timers.svelte.ts";
   import type { Ingredient, Recipe } from "#lib/types.ts";
+  import { canSwitch, textInUnits, type Units } from "#lib/units.ts";
 
   interface Props {
     recipe: Omit<Recipe, "slug" | "image"> & Partial<Pick<Recipe, "image">>;
@@ -26,6 +28,8 @@
   const name = $derived(recipe.name.toLowerCase() || "untitled recipe");
 
   let guide = $state(false);
+  // The page is built in metric, before anyone's choice is known.
+  let ready = $state(false);
   let steps = $state<HTMLElement>();
   let split = $state<HTMLElement>();
 
@@ -36,10 +40,28 @@
 
   const typeAmount = (input: HTMLInputElement, ingredient: Ingredient) => {
     const amount = parseQuantity(input.value);
-    if (amount) cooking.setAmount(ingredient, amount);
+    if (amount) cooking.setAmount(ingredient, amount, units.value);
     // Shows the old amount again when the text was not one, and tidies "0.5" to "1/2".
-    input.value = formatQuantity(cooking.amount(ingredient));
+    input.value = formatQuantity(cooking.shownAmount(ingredient, units.value).amount);
   };
+
+  // Safari leaves the cursor in the amount when a button is tapped. What was typed there is in the old unit.
+  const finishTyping = () => document.activeElement instanceof HTMLInputElement && document.activeElement.blur();
+
+  const switchAll = (to: Units) => {
+    finishTyping();
+    cooking.own.clear();
+    units.value = to;
+  };
+
+  const switchOne = (ingredient: Ingredient) => {
+    finishTyping();
+    cooking.switchUnit(ingredient, units.value);
+  };
+
+  $effect(() => {
+    ready = true;
+  });
 
   $effect(() => {
     if (cooking.on) return keepAwake();
@@ -70,16 +92,23 @@
         {:else}{source.text}{/if}
       </p>{/if}
 
-      <div class="servings" role="group" aria-label="Servings">
-        <span>{cooking.servings === null ? "amount" : "servings"}</span>
-        {#if cooking.servings !== null}
-          <button class="box" onclick={() => cooking.changeServings(-1)} disabled={cooking.servings <= 1} aria-label="Fewer">−</button>
-          <output>{cooking.servings}</output>
-          <button class="box" onclick={() => cooking.changeServings(1)} aria-label="More">+</button>
-        {/if}
-        {#each [1, 2, 3, 4] as times (times)}
-          <button class="box times" aria-pressed={cooking.factor === times} onclick={() => (cooking.factor = times)}>{times}x</button>
-        {/each}
+      <div class="amounts">
+        <div class="servings" role="group" aria-label="Servings">
+          <span>{cooking.servings === null ? "amount" : "servings"}</span>
+          {#if cooking.servings !== null}
+            <button class="box" onclick={() => cooking.changeServings(-1)} disabled={cooking.servings <= 1} aria-label="Fewer">−</button>
+            <output>{cooking.servings}</output>
+            <button class="box" onclick={() => cooking.changeServings(1)} aria-label="More">+</button>
+          {/if}
+          {#each [1, 2, 3, 4] as times (times)}
+            <button class="box times" aria-pressed={cooking.factor === times} onclick={() => (cooking.factor = times)}>{times}x</button>
+          {/each}
+        </div>
+        <div class={["units", { early: !ready }]} role="group" aria-label="Units">
+          {#each ["metric", "US"] as const as option (option)}
+            <button class="box" aria-pressed={units.value === option} onclick={() => switchAll(option)}>{option}</button>
+          {/each}
+        </div>
       </div>
     </div>
     {#if recipe.image}<img class="photo" src="/images/{recipe.image}" alt="" />{/if}
@@ -108,12 +137,13 @@
     {/if}
   </div>
 
-  <div class="split" bind:this={split} {@attach cooking.surface}>
+  <div class={["split", { early: !ready }]} bind:this={split} {@attach cooking.surface}>
     <section class="ingredients">
       <h2 class="heading">ingredients</h2>
       <ul>
         {#each recipe.ingredients as ingredient, i (i)}
-          {const amount = $derived(formatQuantity(cooking.amount(ingredient)))}
+          {const shown = $derived(cooking.shownAmount(ingredient, units.value))}
+          {const amount = $derived(formatQuantity(shown.amount))}
           <li class={{ use: cooking.inUse(ingredient), used: cooking.finished(ingredient), dim: cooking.shown && !cooking.inUse(ingredient) }}>
             <span class="amount">
               {#if amount}
@@ -128,7 +158,9 @@
                   onkeydown={(e) => e.key === "Enter" && e.currentTarget.blur()}
                 />
               {/if}
-              {ingredient.unit}
+              {#if canSwitch(ingredient.quantity, ingredient.unit)}
+                <button class="unit" aria-label="{shown.unit}, switch the unit of {ingredient.name}" onclick={() => switchOne(ingredient)}>{shown.unit}</button>
+              {:else}{shown.unit}{/if}
             </span>
             <span>{ingredient.name}{#if cooking.finished(ingredient)}<span class="sr-only"> (used)</span>{/if}</span>
           </li>
@@ -158,7 +190,7 @@
               <span class="number">{n}.</span>
             {/if}
             <p>
-              {#each splitTimes(method) as part, k (k)}{#if part.seconds}<button
+              {#each splitTimes(textInUnits(method, units.value)) as part, k (k)}{#if part.seconds}<button
                     class="time"
                     aria-label="Start a timer for {part.text}"
                     onclick={() => timers.start(`${name}, step ${n}`, part.seconds!)}><Icon name="timer" size="1em" />{part.text}</button
@@ -173,11 +205,11 @@
         <div class="notes">
           <h2 class="heading">notes</h2>
           <ul>
-            {#each recipe.notes as note (note)}<li>{note}</li>{/each}
+            {#each recipe.notes as note (note)}<li>{textInUnits(note, units.value)}</li>{/each}
           </ul>
         </div>
       {/if}
-      {#if recipe.changes}<p class="footnote" id="our-changes">* our changes: {recipe.changes.join(". ")}.</p>{/if}
+      {#if recipe.changes}<p class="footnote" id="our-changes">* our changes: {recipe.changes.map((change) => textInUnits(change, units.value)).join(". ")}.</p>{/if}
       {#if recipe.photo}
         {const { by, link, license, terms } = $derived(recipe.photo)}
         <p class="footnote">photo: <a href={link} target="_blank" rel="noreferrer">{by}</a>, <a href={terms} target="_blank" rel="noreferrer">{license}</a>, cropped.</p>
@@ -196,13 +228,15 @@
   .mark { padding: 8px 6px 8px 1px; margin-right: -6px; text-decoration: none; }
   .source :global(svg) { vertical-align: -1px; }
 
-  .servings { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 18px; }
+  .amounts { display: flex; flex-wrap: wrap; gap: 10px 24px; margin-top: 18px; }
+  .servings, .units { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
   .servings > span { margin-right: 6px; color: var(--fg-2); }
   output { min-width: 2.2ch; margin: 0 4px; text-align: center; font-size: 20px; font-weight: 700; }
 
-  .times { padding: 0; font-size: 14px; }
+  .times, .units .box { font-size: 14px; }
+  .times { padding: 0; }
   output + .box { margin-right: 10px; }
-  .times[aria-pressed="true"] { background: var(--fg); border-color: var(--fg); color: var(--bg); }
+  .times[aria-pressed="true"], .units [aria-pressed="true"] { background: var(--fg); border-color: var(--fg); color: var(--bg); }
 
   .controls { position: relative; display: flex; align-items: center; gap: 10px; padding: 12px 0; margin-bottom: 14px; border-top: 1px dashed var(--rule); }
   .controls strong { margin-left: 6px; }
@@ -219,13 +253,18 @@
   .cooking .ingredients { top: 84px; max-height: calc(100dvh - 100px); }
   .ingredients ul { display: grid; grid-template-columns: max-content minmax(0, 1fr); }
   .ingredients li { display: grid; grid-column: span 2; grid-template-columns: subgrid; column-gap: 16px; padding: 5px 0; transition: opacity 0.15s; }
+  /* Someone who chose US never sees the metric page first. */
+  :global([data-units="US"]) .early { visibility: hidden; }
   .amount { color: var(--fg-2); }
+  .unit { position: relative; border-bottom: 1px dashed var(--rule); }
+  /* A finger gets the whole row and the gap before the name, but none of the amount field. */
+  .unit::before { content: ""; position: absolute; inset: -5px -16px -6px -4px; }
   input { font: inherit; font-size: max(16px, 1em); color: inherit; padding: 0; border: 0; border-bottom: 1px dashed var(--rule); border-radius: 0; background: none; box-sizing: content-box; }
   input:focus { min-width: 5ch; }
   .dim { opacity: 0.55; }
   .use, .use .amount { color: var(--accent); font-weight: 700; }
   .use > :last-child::after { content: "\00a0←"; }
-  .used, .used input { text-decoration: line-through; }
+  .used, .used input, .used .unit { text-decoration: line-through; }
 
   ol li { position: relative; display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 8px; padding: 9px 12px 9px 8px; border-left: 3px solid transparent; }
   .number { align-self: start; text-align: left; font-weight: 700; color: var(--fg-3); }
