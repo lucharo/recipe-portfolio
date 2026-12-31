@@ -1,6 +1,6 @@
 import { fitsAi, MAX_AI_TEXT } from "../import/ai-text.ts";
 import { clean } from "../import/html.ts";
-import { finish, fold, servingsIn, some, type ImportedRecipe } from "../import/import.ts";
+import { finish, fold, MAX_LINES, servingsIn, some, type ImportedRecipe } from "../import/import.ts";
 import { spellFractions } from "../import/ingredients.ts";
 import type { Problem } from "../import/problems.ts";
 import { withoutBullet, withoutNumber } from "../import/text.ts";
@@ -116,16 +116,22 @@ const spaced = (words: string[]) => ` ${words.join(" ")} `;
 
 /** Turns the answer into a recipe, and names everything in it that is not in the pasted text. */
 const toRecipe = (answer: Answer, pasted: string): ImportedRecipe | null => {
-  const lines = pasted.split(/\r\n?|\n|\u2028/).map((line) => wordsOf(withoutNumber(line.trim())));
-  const all = lines.flat();
+  const words = pasted.split(/\r\n?|\n|\u2028/).map((line) => wordsOf(withoutNumber(line.trim())));
+  const lines = words.filter((line) => line.length).map(spaced);
+  const all = words.flat();
   const whole = spaced(all);
   const isIn = (part: string) => whole.includes(spaced(wordsOf(part)));
   // "1/2 cup milk" is not what "1 1/2 cup milk" says.
-  const isIngredient = (part: string) =>
-    lines.some((line) => spaced(line).split(spaced(wordsOf(part))).slice(0, -1).some((before) => !/\p{N}$/u.test(before)));
+  const isIngredient = (part: string) => {
+    const piece = spaced(wordsOf(part));
+    return lines.some((line) => line.split(piece).slice(0, -1).some((before) => !/\p{N}$/u.test(before)));
+  };
 
-  const ingredients = answer.ingredients.map((line) => withoutBullet(line.trim())).filter((line) => wordsOf(line).length);
-  const steps = answer.steps.map((line) => withoutNumber(line.trim())).filter((line) => wordsOf(line).length);
+  // One more than a recipe can have, so that `finish` still says it left some out.
+  const listOf = (list: string[], bare: (line: string) => string) =>
+    list.map((line) => bare(line.trim())).filter((line) => wordsOf(line).length).slice(0, MAX_LINES + 1);
+  const ingredients = listOf(answer.ingredients, withoutBullet);
+  const steps = listOf(answer.steps, withoutNumber);
   if (!ingredients.length) return null;
 
   const check = ["An AI sorted your text into this recipe, so compare it with the original."];
