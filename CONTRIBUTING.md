@@ -16,7 +16,18 @@
 2. Fill in the fields. Pay special attention to the `steps:` array on each ingredient — it's 1-indexed and drives which ingredients are shown and crossed out while cooking.
 3. Drop a 4:3 JPEG at `public/images/<slug>.jpg`.
 4. `npm test` checks the file. `npm run dev` shows it at `http://localhost:5173/<slug>`.
-5. Open a PR.
+5. If `npm test` names an ingredient, add it to `src/lib/server/foods.ts` (see below).
+6. Open a PR.
+
+## Nutrition and cost
+
+Each recipe page shows about what a serving holds and costs. The numbers come from one table, `src/lib/server/foods.ts`, and the tests fail when a recipe uses an ingredient or a unit that is not in it.
+
+- If the food is there under another name, add the name to it.
+- If not, add an entry: grams for each unit the recipes use, the values per 100 g with their USDA FoodData Central id or the link to a label, and a price with its shop, pack size and link.
+- Never make a number up. Write `{ unknown: "why" }` and add the ingredient to `LEFT_OUT` in `estimate.test.ts`: the page then says it is left out.
+
+[The FAQ](docs/faq/README.md#how-are-nutrition-and-cost-worked-out) says what is counted and what is guessed.
 
 ## Recipe schema
 

@@ -84,3 +84,39 @@ _Created: 2026-08-26 · Updated: 2026-08-26 · Verified: 2026-08-26_
 - [Issue #37](https://github.com/lucharo/recipe-portfolio/issues/37).
 
 _Created: 2026-12-30 · Updated: 2026-12-30 · Verified: 2026-12-30_
+
+## How are nutrition and cost worked out?
+
+**Short answer:** Each ingredient is turned into grams, multiplied by what 100 g holds and costs, added up and divided by the recipe's own servings. It is an estimate: energy is rounded to 10 kcal, the rest to a gram, and the cost to 10p. The page says which ingredients are left out.
+
+A serving stays the same when you change the servings or type the amount you have, because both scale the whole recipe. The sums are done when the site is built, so a page gets the result and not the table. A pasted recipe has no estimate.
+
+Where the numbers come from:
+
+- **Nutrition:** USDA FoodData Central, with the id in each entry. Foods it lacks use the label from the maker or a shop. Carbohydrate is shown without fibre, as on a UK label, so the fibre is taken off the USDA number.
+- **Prices:** the middle price in the ONS survey for January 2026, the last month it published for groceries. The rest are ordinary shelf prices, without offers, read on 31 December 2026, mostly from Aldi. You pay for the amount used, not the whole pack.
+- **Copies:** entries marked `copy` were read from a search engine's copy of the page, which has no date.
+
+What is counted:
+
+- Water, ice, pasta water, chickpea brine and salt count as nothing.
+- Optional ingredients count when the recipe gives an amount.
+- Oil counts in full, also when some stays in the pan. Oil without an amount, such as oil for frying, is left out.
+- Beans in a can count as the drained weight. Tomatoes and coconut milk count as the whole can.
+- Pasta counts dry. The tempeh bolognese only says "cooked pasta", so its pasta is left out.
+- Lemongrass, lime leaves and galangal are taken out before serving, so they hold nothing. Only galangal has a price.
+- Wine counts as poured, though cooking takes some of the alcohol away.
+- Peel and stalks are not taken off, except the skin of a banana, which you pay for and do not eat.
+
+What is our own guess: a handful of herbs is 15 g, a thumb of ginger is 20 g, a bulb of garlic has ten cloves, and a pinch is a tenth of a teaspoon. Some foods stand in for another, such as curry powder for garam masala. The entry says so.
+
+### Sources
+
+- [`foods.ts`](../../src/lib/server/foods.ts): the table.
+- [`estimate.ts`](../../src/lib/server/estimate.ts) and [`estimate.test.ts`](../../src/lib/server/estimate.test.ts): the sums, tested.
+- [USDA FoodData Central](https://fdc.nal.usda.gov): in the public domain.
+- [ONS consumer price quotes](https://www.ons.gov.uk/economy/inflationandpriceindices/datasets/consumerpriceindicescpiandretailpricesindexrpiitemindicesandpricequotes): Open Government Licence v3.0.
+- [BDA portion sizes](https://www.bda.uk.com/foodfacts/portion_sizes): a handful of nuts is 30 g.
+- [Issue #6](https://github.com/lucharo/recipe-portfolio/issues/6) and [issue #42](https://github.com/lucharo/recipe-portfolio/issues/42).
+
+_Created: 2026-12-31 · Updated: 2026-12-31 · Verified: 2026-12-31_
