@@ -214,15 +214,18 @@
       <!-- Gone while cooking: a tap on it would also turn the step. -->
       {#if estimate && !cooking.on}
         {const { nutrition, fibre, cost } = $derived(estimate.leftOut)}
-        {const missing = $derived(new Set([...nutrition, ...cost]).size)}
+        {const missing = $derived(nutrition.filter((name) => cost.includes(name)))}
+        {const costOnly = $derived(nutrition.filter((name) => !cost.includes(name)))}
+        {const nutritionOnly = $derived(cost.filter((name) => !nutrition.includes(name)))}
         <div class="footnote estimate">
           <p>
             about {estimate.kcal} kcal and £{estimate.pounds.toFixed(2)} a serving: {estimate.protein} g protein, {estimate.carbs} g carbohydrate, {estimate.fat} g fat, {estimate.fibre} g fibre.
+            {#if missing.length}not counted: {missing.join("; ")}.{/if}
           </p>
           <details>
-            <summary>{#if missing}{missing} {missing === 1 ? "ingredient" : "ingredients"} left out, and {/if}sources</summary>
-            {#if nutrition.length}<p>not in the nutrition: {nutrition.join("; ")}.</p>{/if}
-            {#if cost.length}<p>not in the cost: {cost.join("; ")}.</p>{/if}
+            <summary>where this comes from</summary>
+            {#if costOnly.length}<p>only in the cost: {costOnly.join("; ")}.</p>{/if}
+            {#if nutritionOnly.length}<p>not in the cost: {nutritionOnly.join("; ")}.</p>{/if}
             {#if fibre.length}<p>no fibre known for: {fibre.join("; ")}.</p>{/if}
             <p>
               nutrition from <a href="https://fdc.nal.usda.gov" target="_blank" rel="noreferrer">USDA FoodData Central</a> and food labels.
