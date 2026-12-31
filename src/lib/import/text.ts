@@ -36,6 +36,9 @@ Method
 ${recipe.methods.map((step, i) => `${i + 1}. ${step}`).join("\n")}
 `;
 
+export const withoutBullet = (line: string) => line.replace(/^[-•*] /, "");
+export const withoutNumber = (line: string) => line.replace(/^\d{1,3}[.)] /, "");
+
 /** Reads text laid out as above. Every line counts: nothing is guessed or left out. */
 const fromLayout = (text: string): ImportedRecipe | null => {
   const lines = text.slice(0, MAX_INPUT).split(/\r\n?|\n/).map((line) => line.trim());
@@ -48,8 +51,8 @@ const fromLayout = (text: string): ImportedRecipe | null => {
     const line = lines.slice(0, top).find((l) => l.toLowerCase().startsWith(`${label}:`));
     return line?.slice(label.length + 1).trim() ?? "";
   };
-  const ingredients = lines.slice(top + 1, end).map((line) => line.replace(/^[-•*] /, "")).filter(Boolean);
-  const steps = lines.slice(end + 1).map((line) => line.replace(/^\d{1,3}[.)] /, "")).filter(Boolean);
+  const ingredients = lines.slice(top + 1, end).map(withoutBullet).filter(Boolean);
+  const steps = lines.slice(end + 1).map(withoutNumber).filter(Boolean);
   if (!ingredients.length && !steps.length) return null;
   const servings = servingsIn(`serves ${about("serves")}`) ?? { number: null };
   const name = about("title") || lines.slice(0, top).find((line) => line && !/^(?:title|serves|by|from):/i.test(line)) || "";

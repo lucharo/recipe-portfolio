@@ -29,9 +29,9 @@ export const MAX_LINES = 200;
 const MAX_STEP = 5000;
 const MAX_INGREDIENT = 300;
 
-const fold = (text: string) => text.toLowerCase().normalize("NFD").replace(/\p{M}/gu, "");
+export const fold = (text: string) => text.toLowerCase().normalize("NFD").replace(/\p{M}/gu, "");
 const short = (text: string, length = 80) => (text.length > length ? `${text.slice(0, length - 1).trimEnd()}…` : text);
-const some = (list: string[]) =>
+export const some = (list: string[]) =>
   `${list.slice(0, 6).map((item) => short(item, 50)).join("; ")}${list.length > 6 ? `; and ${list.length - 6} more` : ""}.`.replace(/…\.$/, "…");
 
 const SERVES = [

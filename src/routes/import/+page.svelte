@@ -6,7 +6,9 @@
   import Icon from "#lib/Icon.svelte";
   import RecipeView from "#lib/RecipeView.svelte";
   import type { ImportedRecipe } from "#lib/import/import.ts";
-  import { linkIn, problemWords, readLink } from "#lib/import/link.ts";
+  import { fitsAi } from "#lib/import/ai-text.ts";
+  import { askAi, linkIn, problemWords, readLink } from "#lib/import/link.ts";
+  import { PROBLEMS } from "#lib/import/problems.ts";
   import { isShared, pack, sharedIn, unpack } from "#lib/import/share.ts";
   import { shelf } from "#lib/import/shelf.svelte.ts";
   import { readEdited, readRecipe, toText } from "#lib/import/text.ts";
@@ -24,6 +26,10 @@
   /** The link the pasted text comes from. */
   let source = $state<string | null>(null);
   let box = $state<HTMLTextAreaElement>();
+  /** The text our own reader could not sort, to offer asking an AI. A changed text goes to our reader first. */
+  let unsorted = $state<string | null>(null);
+  const offerAi = $derived(unsorted !== null && text === unsorted);
+  let asking = $state(false);
   let gone = false;
 
   const id = $derived(ready ? page.url.hash.slice(1) : "");
@@ -92,6 +98,7 @@
     event.preventDefault();
     problem = "";
     failed = null;
+    unsorted = null;
     if (!text.trim()) {
       problem = "Paste a recipe or a link first.";
       return;
@@ -101,6 +108,8 @@
     const link = linkIn(text);
     if (!link) {
       problem = `We could not tell which part is which. ${HOW}`;
+      if (fitsAi(text)) unsorted = text;
+      else problem += ` ${PROBLEMS["ai-long"]}`;
       return;
     }
     const end = sharedIn(link);
@@ -115,6 +124,25 @@
     if (typeof result !== "string") return add(result);
     problem = problemWords(result, link);
     failed = link;
+  };
+
+  const sortWithAi = async () => {
+    if (unsorted === null) return;
+    problem = "";
+    reading = asking = true;
+    const result = await askAi(unsorted);
+    reading = asking = false;
+    if (gone) return;
+    if (typeof result !== "string") {
+      unsorted = null;
+      return add({ ...result, source });
+    }
+    // Asking again only helps when it never got there.
+    if (result === "offline" || result === "too-many") problem = PROBLEMS[result];
+    else {
+      problem = `${PROBLEMS[result]} ${HOW}`;
+      unsorted = null;
+    }
   };
 
   const pasteInstead = () => {
@@ -218,8 +246,18 @@
           {#if failed}You can copy the recipe from the page and paste it here.{/if}
         </p>
       {/if}
+      {#if offerAi}
+        <p class="shared" id="ai-note">
+          an AI can try to sort it into ingredients and steps. if you ask it, your text goes to Cloudflare, which does not keep it.
+        </p>
+      {/if}
       <div class="buttons">
-        <button class="main-button" disabled={!ready || reading}>{reading ? "reading…" : "read recipe"}</button>
+        <button class="main-button" disabled={!ready || reading}>{reading && !asking ? "reading…" : "read recipe"}</button>
+        {#if offerAi}
+          <button class="box" type="button" disabled={reading} aria-describedby="ai-note" onclick={sortWithAi}>
+            {asking ? "asking…" : "ask AI to sort it"}
+          </button>
+        {/if}
         {#if failed}<button class="box" type="button" onclick={pasteInstead}>paste the text instead</button>{/if}
       </div>
     </form>
