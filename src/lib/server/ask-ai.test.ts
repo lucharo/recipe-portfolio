@@ -215,6 +215,8 @@ describe("what it says is compared with the text", () => {
   test.each([
     ["Freeze it at -18°C.", "Freeze it at 18°C.", true],
     ["Freeze it at −18 °C.", "Freeze it at -18°C.", false],
+    ["Roast at ~180°C.", "Roast at 180°C.", false],
+    ["Roast at ~180°C.", "Roast at -180°C.", true],
     ["Roast at 180-200°C.", "Roast at 180 - 200°C.", false],
   ])("a minus counts: %s against %s", async (text, step, named) => {
     const check = await checks({ steps: [step] }, `3 leeks, 1½ litres of water, salt\n${text}`);

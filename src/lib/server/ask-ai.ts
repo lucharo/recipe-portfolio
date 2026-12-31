@@ -115,7 +115,7 @@ const MINUS = /(?<!\p{N} ?)(?<!\p{L})[-−](?=\p{N}+ ?(?:[°º]|(?:[cf]|degrees|
 
 /** Only the words and numbers, with a space on each side, so "1 egg" is not found in "11 eggs". */
 const wordsOf = (line: string): string[] =>
-  fold(spellFractions(clean(line))).replace(MINUS, "~").match(/~?\p{N}+(?:[.,/]\p{N}+)*|\p{L}+/gu)?.map((word) => word.replace("~", "-")) ?? [];
+  fold(spellFractions(clean(line))).replace(MINUS, " minus").match(/(?: minus)?\p{N}+(?:[.,/]\p{N}+)*|\p{L}+/gu)?.map((word) => word.replace(" minus", "-")) ?? [];
 const spaced = (words: string[]) => ` ${words.join(" ")} `;
 
 /** Turns the answer into a recipe, and names everything in it that is not in the pasted text. */

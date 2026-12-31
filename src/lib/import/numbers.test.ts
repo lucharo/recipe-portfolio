@@ -11,7 +11,7 @@ test.each([
   ["doce huevos", "12 huevos"],
 ])("%s → %s", (line, spelled) => expect(spellNumber(line)).toBe(spelled));
 
-test.each(["a little oil", "a few leaves", "un poco de sal", "one or two chillies", "two hundred grams of rice", "two thirds of a cup", "one", "tenderloin steak", "a 400g tin", "3 eggs"])(
+test.each(["half and half", "five spice powder", "a little oil", "a few leaves", "un poco de sal", "one or two chillies", "two hundred grams of rice", "two thirds of a cup", "one", "tenderloin steak", "a 400g tin", "3 eggs"])(
   "%s stays as it is",
   (line) => expect(spellNumber(line)).toBe(line),
 );
