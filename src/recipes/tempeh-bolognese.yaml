@@ -1,6 +1,11 @@
 name: 1-Pan Tempeh Bolognese
 source: https://minimalistbaker.com/1-pan-tempeh-bolognese/#wprm-recipe-container-40804
 image: tempeh-bolognese.jpg
+photo:
+  by: Quorn Foods Deutschland
+  link: https://commons.wikimedia.org/wiki/File:Quorn_Spaghetti_Bolognese.jpg
+  license: CC BY-SA 4.0
+  terms: https://creativecommons.org/licenses/by-sa/4.0/
 servings: 4
 ingredients:
   - name: olive oil

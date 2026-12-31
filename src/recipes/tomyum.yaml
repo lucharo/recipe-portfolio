@@ -1,6 +1,11 @@
 name: Vegan Thai Tom Yum Soup
 source: https://thefoodietakesflight.com/vegan-thai-tom-yum-soup/#recipe
 image: tom-yum.jpg
+photo:
+  by: Andy Li
+  link: https://commons.wikimedia.org/wiki/File:Tom_Yum_Soup_with_Mushroom_-_Easythaiger_2026-04-21.jpg
+  license: CC0
+  terms: https://creativecommons.org/publicdomain/zero/1.0/
 servings: 6
 ingredients:
 - name: lemongrass
