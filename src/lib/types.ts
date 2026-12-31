@@ -29,3 +29,19 @@ export type RecipeSummary = Pick<Recipe, "slug" | "name" | "image"> & {
   ingredients: number;
   steps: number;
 };
+
+/** Roughly what one serving holds and costs. */
+export interface Estimate {
+  kcal: number;
+  /** Grams, like the three below it. */
+  protein: number;
+  /** Without the fibre, as on a UK label. */
+  carbs: number;
+  fat: number;
+  fibre: number;
+  pounds: number;
+  /** The ingredients missing from each sum. */
+  leftOut: { nutrition: string[]; fibre: string[]; cost: string[] };
+  /** The months the prices are from. */
+  prices: string[];
+}
