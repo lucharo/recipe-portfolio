@@ -1,4 +1,5 @@
 import { describe, expect, test } from "vitest";
+import { splitTimes } from "../times.ts";
 import { fromPage, fromText } from "./import.ts";
 
 /** Counts only this program's own work, since the computer may be busy. A bad pattern is slow every time. */
@@ -56,4 +57,10 @@ describe("hostile input of 2 MB", () => {
   ])("text of %s takes under a second", (_, text) => {
     expect(fastest(() => fromText(text))).toBeLessThan(1000);
   });
+});
+
+// A shared link can hold a step this long.
+test("looking for times in a long number takes under a second", () => {
+  const step = "1".repeat(20_000);
+  expect(fastest(() => splitTimes(step))).toBeLessThan(1000);
 });

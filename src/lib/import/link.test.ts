@@ -7,6 +7,7 @@ test.each([
   ["Look at this! https://example.com/soup.", "https://example.com/soup"],
   ["http://localhost:4188", "http://localhost:4188"],
   ["https://a.com https://b.com", null],
+  [`Pancakes https://example.com/import#r.${"a".repeat(3000)}.r`, `https://example.com/import#r.${"a".repeat(3000)}.r`],
   ["Toast. Butter it.", null],
   [`https://example.com ${"word ".repeat(100)}`, null],
 ])("the link in %j", (text, link) => {

@@ -12,8 +12,8 @@ export const linkIn = (text: string): string | null => {
   if (/^(?:https?:\/\/)?[^\s/.]+(?:\.[^\s/.]+)+(?:[/?#]\S*)?$/i.test(pasted)) {
     return /^https?:/i.test(pasted) ? pasted : `https://${pasted}`;
   }
-  const links = pasted.length <= 500 ? pasted.match(/https?:\/\/\S+/gi) : null;
-  return links?.length === 1 ? links[0].replace(/[.,!?)]+$/, "") : null;
+  const links = pasted.match(/https?:\/\/\S+/gi);
+  return links?.length === 1 && pasted.length - links[0].length < 500 ? links[0].replace(/[.,!?)]+$/, "") : null;
 };
 
 /** Asks our reader for the recipe at a link. The browser cannot open other sites' pages itself. */

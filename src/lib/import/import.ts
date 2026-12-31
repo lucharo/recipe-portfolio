@@ -25,7 +25,7 @@ interface Parts {
 // 2 MB of plain letters.
 export const MAX_INPUT = 2_000_000;
 const MAX_PAGE_LINES = 20_000;
-const MAX_LINES = 200;
+export const MAX_LINES = 200;
 const MAX_STEP = 5000;
 const MAX_INGREDIENT = 300;
 
