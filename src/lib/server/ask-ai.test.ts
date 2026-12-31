@@ -212,6 +212,31 @@ describe("what it says is compared with the text", () => {
     ]);
   });
 
+  test.each([
+    ["Freeze it at -18°C.", "Freeze it at 18°C.", true],
+    ["Freeze it at −18 °C.", "Freeze it at -18°C.", false],
+    ["Roast at 180-200°C.", "Roast at 180 - 200°C.", false],
+  ])("a minus counts: %s against %s", async (text, step, named) => {
+    const check = await checks({ steps: [step] }, `3 leeks, 1½ litres of water, salt\n${text}`);
+    expect(check.some((note) => note.startsWith("These steps are not"))).toBe(named);
+  });
+
+  test.each([
+    ["for 2", 2],
+    ["for like four people", 4],
+    ["para 6 personas", 6],
+    ["makes 12 cookies", null],
+  ])("servings: %s", async (servings, number) => {
+    const { body } = await send({ AI: aiSaying({ servings }), DB: database() }, { text: `${TEXT} ${servings}` });
+    expect(body.recipe.servings).toBe(number);
+  });
+
+  test("amounts in words can be scaled", async () => {
+    const line = "three cloves of garlic";
+    const { body } = await send({ AI: aiSaying({ ingredients: [line] }), DB: database() }, { text: `${TEXT} ${line}` });
+    expect(body.recipe.ingredients).toEqual([{ name: "garlic", quantity: 3, unit: "clove", steps: [] }]);
+  });
+
   test("a title or servings that were made up are left out", async () => {
     const { body } = await send({ AI: aiSaying({ title: "Best soup", servings: "serves 6" }), DB: database() });
     expect([body.recipe.name, body.recipe.servings]).toEqual(["", null]);

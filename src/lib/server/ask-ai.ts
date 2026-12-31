@@ -2,6 +2,7 @@ import { fitsAi, MAX_AI_TEXT } from "../import/ai-text.ts";
 import { clean } from "../import/html.ts";
 import { finish, fold, MAX_LINES, servingsIn, some, type ImportedRecipe } from "../import/import.ts";
 import { spellFractions } from "../import/ingredients.ts";
+import { spellNumber } from "../import/numbers.ts";
 import type { Problem } from "../import/problems.ts";
 import { withoutBullet, withoutNumber } from "../import/text.ts";
 
@@ -107,11 +108,14 @@ const readAnswer = (response: unknown): Answer | null => {
   return { title, servings, ingredients, steps };
 };
 
-const isNumber = (word: string) => /^\p{N}/u.test(word);
+const isNumber = (word: string) => /^-?\p{N}/u.test(word);
+
+/** The minus of "-18°C", but not the dash of "- 2 eggs" or "180-200°C". */
+const MINUS = /(?<!\p{N} ?)(?<!\p{L})[-−](?=\p{N}+ ?(?:[°º]|(?:[cf]|degrees|grados)(?!\p{L})))/gu;
 
 /** Only the words and numbers, with a space on each side, so "1 egg" is not found in "11 eggs". */
 const wordsOf = (line: string): string[] =>
-  fold(spellFractions(clean(line))).match(/\p{N}+(?:[.,/]\p{N}+)*|\p{L}+/gu) ?? [];
+  fold(spellFractions(clean(line))).replace(MINUS, "~").match(/~?\p{N}+(?:[.,/]\p{N}+)*|\p{L}+/gu)?.map((word) => word.replace("~", "-")) ?? [];
 const spaced = (words: string[]) => ` ${words.join(" ")} `;
 
 /** Turns the answer into a recipe, and names everything in it that is not in the pasted text. */
@@ -145,8 +149,10 @@ const toRecipe = (answer: Answer, pasted: string): ImportedRecipe | null => {
 
   // Without a title or servings the recipe says that we could not find them.
   const name = isIn(answer.title) ? clean(answer.title) : "";
-  const servings = (isIn(answer.servings) && servingsIn(`serves ${answer.servings}`)) || { number: null };
-  const recipe = finish({ name, servings, ingredients, steps, groups: [], check: [] }, null, null);
+  // "for like four people"
+  const people = spellNumber(answer.servings.trim().replace(/^(?:(?:serves|for|para|like|about|around|unos|unas) )+/i, ""));
+  const servings = (isIn(answer.servings) && servingsIn(`serves ${people}`)) || { number: null };
+  const recipe = finish({ name, servings, ingredients: ingredients.map(spellNumber), steps, groups: [], check: [] }, null, null);
   return { ...recipe, check: [...check, ...recipe.check] };
 };
 
