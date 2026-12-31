@@ -100,7 +100,7 @@ The Pages project needs two bindings (Settings → Bindings). Without them the p
 | `AI` | Workers AI | |
 | `DB` | D1 database | Holds the day and the number of calls, nothing else. |
 
-Add them to Production only. A preview with a database of its own would have a second count, and so spend the free neurons twice.
+Preview and Production must use the same database. With one each there would be two counts, and so twice the free neurons spent.
 
 Make the table once:
 
