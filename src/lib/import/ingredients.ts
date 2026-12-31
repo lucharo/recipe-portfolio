@@ -1,5 +1,6 @@
 import { parseQuantity } from "../amounts.ts";
 import type { Ingredient } from "../types.ts";
+import { CUP, LB, OZ } from "../units.ts";
 
 export interface IngredientLine extends Pick<Ingredient, "name" | "quantity" | "unit"> {
   /** The first amount of "1-2 tbsp" was used. */
@@ -25,9 +26,9 @@ const UNITS = new Map([
   ...words("ml", 100, "dl"),
   ...words("ml", 1000, "l lt litre litres liter liters litro litros"),
   ...words("ml", 30, "floz"),
-  ...words("cup", 250, "cup cups taza tazas"),
-  ...words("oz", 28.35, "oz ounce ounces onza onzas"),
-  ...words("lb", 453.6, "lb lbs pound pounds libra libras"),
+  ...words("cup", CUP, "cup cups taza tazas"),
+  ...words("oz", OZ, "oz ounce ounces onza onzas"),
+  ...words("lb", LB, "lb lbs pound pounds libra libras"),
 ]);
 
 const LIQUID =

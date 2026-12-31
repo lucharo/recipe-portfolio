@@ -7,6 +7,7 @@
   import RecipeView from "#lib/RecipeView.svelte";
   import type { ImportedRecipe } from "#lib/import/import.ts";
   import { linkIn, problemWords, readLink } from "#lib/import/link.ts";
+  import { isShared, pack, sharedIn, unpack } from "#lib/import/share.ts";
   import { shelf } from "#lib/import/shelf.svelte.ts";
   import { readEdited, readRecipe, toText } from "#lib/import/text.ts";
 
@@ -30,6 +31,45 @@
 
   let editing = $state<{ id: string; text: string; problem: string } | null>(null);
   const edit = $derived(editing?.id === id ? editing : null);
+
+  /** A recipe that came in the link. It is not saved until someone keeps it. */
+  let shared = $state.raw<{ id: string; recipe: ImportedRecipe | null } | null>(null);
+  const opened = $derived(shared?.id === id ? shared : null);
+  $effect(() => {
+    const from = id;
+    if (isShared(from)) void unpack(from).then((recipe) => id === from && (shared = { id: from, recipe }));
+  });
+
+  /** The end of a link that holds the recipe on show. It is made before anyone taps share, as Safari only copies right after a tap. */
+  let packed = $state.raw<{ recipe: ImportedRecipe; end: string | null } | null>(null);
+  let sharing = $state("");
+  $effect(() => {
+    const recipe = saved?.recipe;
+    sharing = "";
+    if (recipe) void pack(recipe).catch(() => null).then((end) => saved?.recipe === recipe && (packed = { recipe, end }));
+  });
+
+  const share = async (recipe: ImportedRecipe) => {
+    if (packed?.recipe !== recipe) return;
+    if (!packed.end) {
+      sharing = "This recipe is too long for a link.";
+      return;
+    }
+    const url = `${location.origin}${resolve("/import")}#${packed.end}`;
+    try {
+      // Phones have a menu for this. On a computer, copying is quicker.
+      if (matchMedia("(pointer: coarse)").matches && "share" in navigator) await navigator.share({ title: title(recipe), url });
+      else {
+        await navigator.clipboard.writeText(url);
+        sharing = "Link copied. It holds the whole recipe.";
+      }
+    } catch (error) {
+      // Closing the menu is not a problem.
+      if (!(error instanceof DOMException && error.name === "AbortError")) sharing = "This browser does not let us copy the link.";
+    }
+  };
+
+  const keep = (recipe: ImportedRecipe) => void goto(`${resolve("/import")}#${shelf.add(recipe)}`, { replaceState: true });
 
   onMount(() => {
     ready = true;
@@ -63,6 +103,11 @@
       problem = `We could not tell which part is which. ${HOW}`;
       return;
     }
+    const end = sharedIn(link);
+    if (end) {
+      text = "";
+      return void goto(`${resolve("/import")}#${end}`);
+    }
     reading = true;
     const result = await readLink(link);
     reading = false;
@@ -95,9 +140,18 @@
 </script>
 
 <svelte:head>
-  <title>{saved ? title(saved.recipe) : "your own recipes"} · luis's recipes</title>
+  <title>{saved ? title(saved.recipe) : opened?.recipe ? title(opened.recipe) : "your own recipes"} · luis's recipes</title>
   <meta name="description" content="Paste a recipe or a link to one, and cook it step by step with scaling and timers." />
 </svelte:head>
+
+{#snippet toCheck(recipe: ImportedRecipe)}
+  {#if recipe.check.length}
+    <h2 class="heading">check before you cook</h2>
+    <ul>
+      {#each recipe.check as note, i (i)}<li>{note}</li>{/each}
+    </ul>
+  {/if}
+{/snippet}
 
 {#snippet notSaved()}
   {#if shelf.problem}
@@ -126,13 +180,21 @@
   <RecipeView recipe={saved.recipe} back={{ href: resolve("/import"), text: "your own recipes" }}>
     <div class="yours">
       {@render notSaved()}
-      {#if saved.recipe.check.length}
-        <h2 class="heading">check before you cook</h2>
-        <ul>
-          {#each saved.recipe.check as note, i (i)}<li>{note}</li>{/each}
-        </ul>
-      {/if}
-      <button class="box" onclick={() => (editing = { id, text: toText(saved.recipe), problem: "" })}>edit</button>
+      {@render toCheck(saved.recipe)}
+      <div class="buttons">
+        <button class="box" onclick={() => (editing = { id, text: toText(saved.recipe), problem: "" })}>edit</button>
+        <button class="box" onclick={() => share(saved.recipe)}>share</button>
+      </div>
+      {#if sharing}<p class="shared" role="status">{sharing}</p>{/if}
+    </div>
+  </RecipeView>
+{:else if opened?.recipe}
+  {const recipe = $derived(opened.recipe)}
+  <RecipeView {recipe} back={{ href: resolve("/import"), text: "your own recipes" }}>
+    <div class="yours">
+      {@render toCheck(recipe)}
+      <p class="shared">this recipe came with the link. keep it to find it here again.</p>
+      <div class="buttons"><button class="box" onclick={() => keep(recipe)}>keep in this browser</button></div>
     </div>
   </RecipeView>
 {:else}
@@ -143,7 +205,8 @@
       paste a recipe or a link to one, and cook it with the same steps, scaling and timers as mine. what you add stays in
       this browser.
     </p>
-    {#if id}<p class="problem" role="alert">That recipe is not in this browser.</p>{/if}
+    {#if opened}<p class="problem" role="alert">That link is cut short or broken. Ask for it again.</p>
+    {:else if id && !isShared(id)}<p class="problem" role="alert">That recipe is not in this browser.</p>{/if}
     {@render notSaved()}
 
     <form onsubmit={read}>
@@ -204,6 +267,7 @@
   .removed { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-bottom: 10px; color: var(--fg-2); }
 
   .yours { max-width: 680px; margin: 28px 0 20px; overflow-wrap: anywhere; }
+  .shared { margin-top: 12px; color: var(--fg-2); }
   .yours ul { margin-bottom: 14px; color: var(--fg-2); }
   .yours li { padding: 0 0 6px 18px; text-indent: -18px; }
   .yours li::before { content: "- "; color: var(--fg-3); }

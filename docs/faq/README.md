@@ -29,13 +29,16 @@ _Created: 2026-08-26 · Updated: 2026-08-26 · Verified: 2026-08-26_
 
 **Short answer:** Prefer the simplest natural measure for the ingredient. “Two medium onions” is usually clearer than cups or grams of onion. Use precise weight where it materially helps the recipe.
 
-Global and per-ingredient unit conversions are proposed, not implemented. Conversions need ingredient-aware equivalences rather than treating every volume as interchangeable with weight.
+Write metric. A cook can switch the whole page to US units, or tap one ingredient's unit to switch only that one until the page closes. Grams become oz and lb, millilitres become cups and spoons, and °C and cm in the text switch too. Only what is shown changes.
+
+Weight never becomes volume or the other way round: a cup of flour and a cup of rice weigh different amounts, so that needs each food's density. A cup is 250 ml, as when a recipe is pasted, and amounts are rounded to what a measuring cup or a kitchen scale shows.
 
 ### Sources
 
-- [Issue #53](https://github.com/lucharo/recipe-portfolio/issues/53) — standardised units and ingredient-aware conversions.
+- [`units.ts`](../../src/lib/units.ts): the conversions.
+- [Issue #53](https://github.com/lucharo/recipe-portfolio/issues/53).
 
-_Created: 2026-08-26 · Updated: 2026-08-26 · Verified: 2026-08-26_
+_Created: 2026-08-26 · Updated: 2026-12-30 · Verified: 2026-12-30_
 
 ## Can a timed method step start a timer?
 

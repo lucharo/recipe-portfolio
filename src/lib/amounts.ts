@@ -9,7 +9,8 @@ const FRACTIONS: Record<string, string> = {
 /** 1.5 → "1 1/2". 0 means "no set amount" (salt to taste), so it shows nothing. */
 export const formatQuantity = (quantity: number): string => {
   const q = +quantity.toFixed(2);
-  if (q === 0) return "";
+  // Tiny is not nothing: 0.1 g is 0.004 oz.
+  if (q === 0) return quantity > 0 ? String(+quantity.toPrecision(1)) : "";
   if (Number.isInteger(q)) return String(q);
   if (q >= 100) return String(Math.round(q));
   const whole = Math.floor(q);

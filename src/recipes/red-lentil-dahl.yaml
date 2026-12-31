@@ -67,9 +67,9 @@ ingredients:
   unit: ml
   steps:
   - 6
-- name: grams of red lentils
+- name: red lentils
   quantity: 400.0
-  unit: ''
+  unit: g
   steps:
   - 7
 - name: tomatoes

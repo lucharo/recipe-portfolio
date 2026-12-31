@@ -5,7 +5,7 @@ interface TextPart {
 }
 
 const TIME =
-  /(\d+(?:\.\d+)?)(?:\s*(?:-|–|to)\s*\d+(?:\.\d+)?)?(?:\s*|-)(seconds?|secs?|minutes?|mins?|hours?|hrs?)\b|\ba (minute)\b/gi;
+  /(?<!\d)(\d+(?:\.\d+)?)(?:\s*(?:-|–|to)\s*\d+(?:\.\d+)?)?(?:\s*|-)(seconds?|secs?|minutes?|mins?|hours?|hrs?)\b|\ba (minute)\b/gi;
 
 const unitSeconds = (unit: string) =>
   unit.startsWith("s") ? 1 : unit.startsWith("m") ? 60 : 3600;
