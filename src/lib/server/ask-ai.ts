@@ -110,8 +110,8 @@ const readAnswer = (response: unknown): Answer | null => {
 
 const isNumber = (word: string) => /^-?\p{N}/u.test(word);
 
-/** The minus of "-18°C", but not the dash of "- 2 eggs" or "180-200°C". */
-const MINUS = /(?<!\p{N} ?)(?<!\p{L})[-−](?=\p{N}+ ?(?:[°º]|(?:[cf]|degrees|grados)(?!\p{L})))/gu;
+/** The minus of "-18.5°C", but not the dash of "- 2 eggs" or "180-200°C". */
+const MINUS = /(?<!\p{N} ?)(?<!\p{L})[-−](?=\p{N}+(?:[.,]\p{N}+)? ?(?:[°º]|(?:[cf]|degrees|grados)(?!\p{L})))/gu;
 
 /** Only the words and numbers, with a space on each side, so "1 egg" is not found in "11 eggs". */
 const wordsOf = (line: string): string[] =>

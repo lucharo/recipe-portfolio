@@ -5,7 +5,7 @@ for (const word of ["a", "an", "un", "una"]) NUMBERS.set(word, 1);
 
 /** What follows a word that is not the whole amount, or not one at all: "one or two chillies", "a little oil", "five spice powder". */
 const NOT_ALONE =
-  /^(?:little|bit|few|lot|touch|good|generous|poco|poca|poquito|and|or|to|y|o|hundred|cientos|half|third|quarter|cuarto|tercio|spice|bean)s?(?!\p{L})/iu;
+  /^(?:little|bit|few|lot|touch|good|generous|poco|poca|poquito|and|or|to|y|o|hundred|cientos|half|third|quarter|cuarto|tercio|spice|bean|cheese|seed|grain)s?(?!\p{L})/iu;
 
 /** Writes a number at the start in digits, as people say it aloud: "three cloves" → "3 cloves", "half a lemon" → "1/2 lemon". */
 export const spellNumber = (text: string): string => {

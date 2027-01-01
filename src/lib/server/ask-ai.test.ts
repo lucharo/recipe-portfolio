@@ -215,6 +215,8 @@ describe("what it says is compared with the text", () => {
   test.each([
     ["Freeze it at -18°C.", "Freeze it at 18°C.", true],
     ["Freeze it at −18 °C.", "Freeze it at -18°C.", false],
+    ["Freeze it at -18.5°C.", "Freeze it at 18.5°C.", true],
+    ["Freeze it at −18,5 °C.", "Freeze it at -18,5°C.", false],
     ["Roast at ~180°C.", "Roast at 180°C.", false],
     ["Roast at ~180°C.", "Roast at -180°C.", true],
     ["Roast at 180-200°C.", "Roast at 180 - 200°C.", false],
@@ -228,7 +230,8 @@ describe("what it says is compared with the text", () => {
     ["for like four people", 4],
     ["It feeds four.", 4],
     ["enough for two or three", null],
-    ["enough for 2 or 3", null],
+    ["enough for 2 or 3", 2],
+    ["for 2 or 3 people", 2],
     ["para 6 personas", 6],
     ["makes 12 cookies", null],
   ])("servings: %s", async (servings, number) => {
