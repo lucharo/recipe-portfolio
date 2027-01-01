@@ -11,17 +11,19 @@
   import { sourceLabel } from "#lib/source.ts";
   import { splitTimes } from "#lib/times.ts";
   import { timers } from "#lib/timers.svelte.ts";
-  import type { Ingredient, Recipe } from "#lib/types.ts";
+  import type { Estimate, Ingredient, Recipe } from "#lib/types.ts";
   import { canSwitch, textInUnits, type Units } from "#lib/units.ts";
 
   interface Props {
     recipe: Omit<Recipe, "slug" | "image"> & Partial<Pick<Recipe, "image">>;
     /** The way back, when it is not to all the recipes. */
     back?: { href: string; text: string };
+    /** A pasted recipe has none: only the server has the food table. */
+    estimate?: Estimate | null;
     /** Shown under the title until cooking starts. */
     children?: Snippet;
   }
-  let { recipe, back = { href: resolve("/"), text: "all recipes" }, children }: Props = $props();
+  let { recipe, back = { href: resolve("/"), text: "all recipes" }, estimate, children }: Props = $props();
 
   const cooking = $derived(new Cooking(recipe));
   const source = $derived(sourceLabel(recipe));
@@ -209,6 +211,29 @@
           </ul>
         </div>
       {/if}
+      <!-- Gone while cooking: a tap on it would also turn the step. -->
+      {#if estimate && !cooking.on}
+        {const { nutrition, fibre, cost } = $derived(estimate.leftOut)}
+        {const missing = $derived(nutrition.filter((name) => cost.includes(name)))}
+        {const costOnly = $derived(nutrition.filter((name) => !cost.includes(name)))}
+        {const nutritionOnly = $derived(cost.filter((name) => !nutrition.includes(name)))}
+        <div class="footnote estimate">
+          <p>
+            about {estimate.kcal} kcal and £{estimate.pounds.toFixed(2)} a serving: {estimate.protein} g protein, {estimate.carbs} g carbohydrate, {estimate.fat} g fat, {estimate.fibre} g fibre.
+            {#if missing.length}not counted: {missing.join("; ")}.{/if}
+          </p>
+          <details>
+            <summary>where this comes from</summary>
+            {#if costOnly.length}<p>only in the cost: {costOnly.join("; ")}.</p>{/if}
+            {#if nutritionOnly.length}<p>not in the cost: {nutritionOnly.join("; ")}.</p>{/if}
+            {#if fibre.length}<p>no fibre known for: {fibre.join("; ")}.</p>{/if}
+            <p>
+              nutrition from <a href="https://fdc.nal.usda.gov" target="_blank" rel="noreferrer">USDA FoodData Central</a> and food labels.
+              UK prices from the Office for National Statistics and shop websites, {estimate.prices.join(" and ")}, for the amount used and not the whole pack.
+            </p>
+          </details>
+        </div>
+      {/if}
       {#if recipe.changes}<p class="footnote" id="our-changes">* our changes: {recipe.changes.map((change) => textInUnits(change, units.value)).join(". ")}.</p>{/if}
       {#if recipe.photo}
         {const { by, link, license, terms } = $derived(recipe.photo)}
@@ -284,6 +309,10 @@
   .notes li { padding: 0 0 6px 63px; color: var(--fg-2); text-indent: -18px; }
   .notes li::before { content: "- "; color: var(--fg-3); }
   .footnote { margin-top: 24px; padding: 12px 0 0 63px; border-top: 1px dashed var(--rule); font-size: 13px; color: var(--fg-2); text-indent: -2ch; }
+
+  .estimate { text-indent: 0; }
+  .estimate summary { width: fit-content; padding: 6px 0; cursor: pointer; }
+  .estimate details p { margin-bottom: 6px; }
 
   @media (max-width: 700px) {
     .page { padding-top: 12px; }

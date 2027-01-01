@@ -16,4 +16,4 @@
   <meta property="og:image" content="https://cook.luischav.es/images/{recipe.image}" />
 </svelte:head>
 
-<RecipeView {recipe} />
+<RecipeView {recipe} estimate={data.estimate} />
