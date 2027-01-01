@@ -68,9 +68,9 @@ ingredients:
     quantity: 60
     unit: ml
     steps: [3]
-  - name: cooked pasta
-    quantity: 1
-    unit: ''
+  - name: pasta
+    quantity: 500
+    unit: g
     steps: [5]
   - name: fresh basil
     quantity: 1

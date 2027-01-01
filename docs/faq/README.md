@@ -103,7 +103,7 @@ What is counted:
 - Optional ingredients count when the recipe gives an amount.
 - Oil counts in full, also when some stays in the pan. Oil without an amount, such as oil for frying, is left out.
 - Beans in a can count as the drained weight. Tomatoes and coconut milk count as the whole can.
-- Pasta counts dry. The tempeh bolognese only says "cooked pasta", so its pasta is left out.
+- Pasta counts dry.
 - Lemongrass, lime leaves and galangal are taken out before serving, so they hold nothing. Only galangal has a price.
 - Wine counts as poured, though cooking takes some of the alcohol away.
 - Peel and stalks are not taken off, except the skin of a banana, which you pay for and do not eat.

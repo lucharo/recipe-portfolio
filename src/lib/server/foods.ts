@@ -403,12 +403,6 @@ export const foods: Record<string, Food> = {
     nutrition: { usda: 168927, per100g: [371, 13.04, 74.67, 1.51, 3.2] },
     price: { pounds: 0.75, buys: [500, "g"], ...ons },
   },
-  cookedPasta: {
-    names: ["cooked pasta"],
-    grams: { "": null },
-    nutrition: { unknown: "the recipe gives no weight" },
-    price: { unknown: "the recipe gives no weight" },
-  },
   wheatNoodles: {
     // The packet Sous Chef sells. Counted as dry somen, a plain wheat noodle.
     names: ["knife-cut noodles"],

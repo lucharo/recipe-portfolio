@@ -11,7 +11,7 @@ const LEFT_OUT: Record<string, { nutrition?: string[]; cost?: string[] }> = {
     cost: ["chaga mushroom powder"],
   },
   "cilantro-scotch-bonnet-tempeh": { nutrition: ["oil for frying"], cost: ["oil for frying"] },
-  "tempeh-bolognese": { nutrition: ["cooked pasta", "fresh basil"], cost: ["cooked pasta", "fresh basil"] },
+  "tempeh-bolognese": { nutrition: ["fresh basil"], cost: ["fresh basil"] },
   tomyum: { cost: ["lemongrass", "kaffir lime leaves"] },
   "vegan-paella": {
     nutrition: ["olive oil", "crushed tomato", "paella seasoning", "rosemary (optional)"],
