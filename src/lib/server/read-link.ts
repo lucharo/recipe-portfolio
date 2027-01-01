@@ -1,10 +1,14 @@
+import { MAX_AI_TEXT } from "../import/ai-text.ts";
 import { fromPage, fromText, type ImportedRecipe } from "../import/import.ts";
 import type { Problem } from "../import/problems.ts";
 import { checkLink, isPublicIp } from "./address.ts";
+import { sortText, type AiEnv } from "./ask-ai.ts";
 
 const MAX_REDIRECTS = 5;
 const MAX_PAGE_BYTES = 2_000_000;
-const MAX_BODY_BYTES = 4096;
+const MAX_LINK_BODY = 4096;
+// JSON can write one byte of text as six, such as "\u0007".
+const MAX_TEXT_BODY = 6 * MAX_AI_TEXT + 100;
 const TIME_LIMIT_MS = 10_000;
 
 /** Every IP address of a name, IPv4 and IPv6. None when the name does not exist. */
@@ -142,24 +146,29 @@ export const readLink = async (link: string, get: Fetch, lookup: Lookup): Promis
 const answer = (status: number, body: object) =>
   Response.json(body, { status, headers: { "Cache-Control": "no-store", "X-Content-Type-Options": "nosniff" } });
 
+const reply = (result: ImportedRecipe | Problem) =>
+  typeof result === "string" ? answer(422, { error: result }) : answer(200, { recipe: result });
+
 /** Only our own page may ask, so other sites cannot use their visitors' browsers to read links here. */
 const isOurPage = ({ url, headers }: Request) =>
   headers.get("Origin") === new URL(url).origin && ["same-origin", null].includes(headers.get("Sec-Fetch-Site"));
 
-/** Answers `POST {url}` with `{recipe}` or `{error}`, never with the page itself. */
-export const handle = async (request: Request, get: Fetch, lookup = lookupWith(get)): Promise<Response> => {
+/** Answers `POST {url}`, or `{text}` for the AI to sort, with `{recipe}` or `{error}`, never with the page itself. */
+export const handle = async (request: Request, get: Fetch, lookup = lookupWith(get), env: AiEnv = {}): Promise<Response> => {
   if (request.method !== "POST") return answer(405, { error: "bad-request" });
   if (!isOurPage(request)) return answer(403, { error: "bad-request" });
   if (!/^application\/json(?:;|$)/i.test(request.headers.get("Content-Type") ?? "")) return answer(415, { error: "bad-request" });
-  const body = await readBytes(request.body, MAX_BODY_BYTES).catch(() => new Uint8Array());
+  const body = await readBytes(request.body, MAX_TEXT_BODY).catch(() => new Uint8Array());
   if (!body) return answer(413, { error: "bad-link" });
-  let link: unknown;
+  let asked: { url?: unknown; text?: unknown } | null = null;
   try {
-    link = JSON.parse(new TextDecoder().decode(body))?.url;
+    asked = JSON.parse(new TextDecoder().decode(body));
   } catch {
     // Not JSON.
   }
-  if (typeof link !== "string") return answer(400, { error: "bad-link" });
-  const result = await readLink(link, get, lookup);
-  return typeof result === "string" ? answer(422, { error: result }) : answer(200, { recipe: result });
+  const { url, text } = asked ?? {};
+  if (typeof text === "string" && url === undefined) return reply(await sortText(text, env));
+  if (body.length > MAX_LINK_BODY) return answer(413, { error: "bad-link" });
+  if (typeof url !== "string") return answer(400, { error: "bad-link" });
+  return reply(await readLink(url, get, lookup));
 };

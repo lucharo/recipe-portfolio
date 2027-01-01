@@ -74,10 +74,10 @@ npm run build     # static pages in build/
 
 ## Recipes people paste
 
-`/import` turns pasted text or a link into a recipe to cook from. No AI is involved, and nothing goes into `src/recipes/`.
+`/import` turns pasted text or a link into a recipe to cook from. Our own code reads it, and nothing goes into `src/recipes/`. Only when it cannot read a pasted text does the page offer to [ask an AI](#asking-an-ai).
 
 - `src/lib/import/` reads the text (`import.ts`, `text.ts`) and keeps the recipes in the browser's `localStorage` (`shelf.svelte.ts`).
-- `functions/api/read.ts` runs on Cloudflare, because a browser cannot open another site's pages. It takes `POST {"url": "…"}` and answers with the recipe or a reason, never with the page. `src/lib/server/address.ts` decides which addresses it may open.
+- `functions/api/read.ts` runs on Cloudflare, because a browser cannot open another site's pages. It takes `POST {"url": "…"}`, or `{"text": "…"}` for the AI, and answers with the recipe or a reason, never with the page. `src/lib/server/address.ts` decides which addresses it may open.
 
 `npm run dev` does not run the function, so links fail there and pasted text works. To run both:
 
@@ -91,3 +91,32 @@ npx wrangler pages dev build
 A rate limiting rule in Cloudflare (on the domain, under Security rules) allows 5 calls to `/api/read` in 10 seconds from one IP address, then answers 429 for 10 seconds. The free plan has one such rule and fixes both times.
 
 It does not cover the project's `pages.dev` address. A Worker with a [rate limit binding](https://developers.cloudflare.com/workers/runtime-apis/bindings/rate-limit/), connected to the Pages project as a service binding, would.
+
+### Asking an AI
+
+The AI only sorts pasted text into a title, servings, ingredients and steps (`src/lib/server/ask-ai.ts`). Our own code then reads the amounts, and names everything that is not in the pasted text under "check before you cook". The text is sent only after a tap, and we never store or log it.
+
+**It must never cost anything.** Cloudflare gives 10,000 neurons a day for the whole account, until midnight UTC, and the paid Workers plan charges for more. So there is a hard daily stop:
+
+- The length of the text and of the answer are limited, so we know the most one call can use. That times `CALLS_PER_DAY` must stay under 8,000 neurons. A test works it out and fails when a limit, the prompt, the price or the model changes.
+- Each call takes a place in a table before the AI is asked, and never gives it back. When the day is full, or the count or a binding is missing, the AI is not asked. Nobody gets a place in the last two minutes of the day, because that call could count for the next one.
+- There are no second tries, and no AI Gateway, which would keep the text in its log.
+
+Before you change the model, check its price, that `max_completion_tokens` limits it, and how to switch off its thinking.
+
+The Pages project needs two bindings (Settings → Bindings). Without them the page says that the AI is not working:
+
+| Name | Kind | Notes |
+|---|---|---|
+| `AI` | Workers AI | |
+| `DB` | D1 database | Holds the day and the number of calls, nothing else. |
+
+Preview and Production must use the same database. With one each there would be two counts, and so twice the free neurons spent.
+
+Make the table once:
+
+```sh
+npx wrangler d1 execute <database> --remote --file=src/lib/server/ai-calls.sql
+```
+
+Other uses of Workers AI on the same account are not counted here. They have the other 2,000 neurons: if they need more, lower `CALLS_PER_DAY`.

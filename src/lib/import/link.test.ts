@@ -33,6 +33,6 @@ test.each<[string, typeof fetch, unknown]>([
 
 test("says that some sites often block this", () => {
   expect(problemWords("blocked", "https://www.instagram.com/p/abc")).toBe("That site does not let us read its pages. Instagram often blocks this.");
-  expect(problemWords("too-many", "https://www.instagram.com/p/abc")).toBe("Too many links at once. Wait a few seconds and try again.");
+  expect(problemWords("too-many", "https://www.instagram.com/p/abc")).toBe("Too many tries at once. Wait a few seconds and try again.");
   expect(problemWords("blocked", "https://example.com")).toBe("That site does not let us read its pages.");
 });
