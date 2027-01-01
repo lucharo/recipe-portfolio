@@ -36,9 +36,10 @@ describe.each(recipes.map((r) => [r.slug, r] as const))("%s", (slug, recipe) => 
 
   test("comes to an amount a person could eat and pay for", () => {
     const one = estimate(recipe)!;
-    expect(one.kcal).toBeGreaterThanOrEqual(100);
+    // What is left out can be most of the dish.
+    if (!one.leftOut.nutrition.length) expect(one.kcal).toBeGreaterThanOrEqual(100);
     expect(one.kcal).toBeLessThanOrEqual(1100);
-    expect(one.pounds).toBeGreaterThanOrEqual(0.2);
+    if (!one.leftOut.cost.length) expect(one.pounds).toBeGreaterThanOrEqual(0.2);
     expect(one.pounds).toBeLessThanOrEqual(6);
   });
 });

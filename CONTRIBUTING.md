@@ -25,7 +25,7 @@ Each recipe page shows about what a serving holds and costs. The numbers come fr
 
 - If the food is there under another name, add the name to it.
 - If not, add an entry: grams for each unit the recipes use, the values per 100 g with their USDA FoodData Central id or the link to a label, and a price with its shop, pack size and link.
-- Never make a number up. Write `{ unknown: "why" }` and add the ingredient to `LEFT_OUT` in `estimate.test.ts`: the page then says it is left out.
+- Never make a number up. Write `{ unknown: "why" }` for the values or the price, and `null` for the grams of a unit you cannot weigh, such as `grams: { can: null }`. Then add the ingredient to `LEFT_OUT` in `estimate.test.ts`: the page then says it is left out.
 
 [The FAQ](docs/faq/README.md#how-are-nutrition-and-cost-worked-out) says what is counted and what is guessed.
 

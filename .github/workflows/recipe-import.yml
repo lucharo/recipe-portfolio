@@ -140,7 +140,7 @@ jobs:
             5. `rm -rf public/images/candidates` (on this branch only).
             6. Confirm `src/recipes/$SLUG.yaml` has `image: $SLUG.jpg` (it should already; fix if not).
             7. Run `npm test`. It checks the recipe file (steps, photo, units); fix the file until it passes.
-               If it names an ingredient that is not in `src/lib/server/foods.ts`: add the name to the entry for the same food, or add a new entry with `nutrition: { unknown: "not looked up yet" }` and `price: { unknown: "not looked up yet" }`, and list the ingredient under `LEFT_OUT` in `src/lib/server/estimate.test.ts`. Never make up a weight, a nutrition value or a price, and do not rename the ingredient to please the test.
+               If it names an ingredient that is not in `src/lib/server/foods.ts`: add the name to the entry for the same food, or add a new entry with `nutrition: { unknown: "not looked up yet" }`, `price: { unknown: "not looked up yet" }` and `null` for the grams of the unit the recipe uses (`grams: { can: null }`, or `grams: { "": null }` for a whole thing), and list the ingredient under `LEFT_OUT` in `src/lib/server/estimate.test.ts`. Never make up a weight, a nutrition value or a price, and do not rename the ingredient to please the test.
             8. Commit (`Add $NAME`) and push.
             9. Open a PR:
                `gh pr create --base main --head recipe-import/$SLUG --title "Add $NAME" --body "Closes #${{ env.ISSUE_NUMBER }}."`
