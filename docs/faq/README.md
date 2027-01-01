@@ -120,3 +120,42 @@ What is our own guess: a handful of herbs is 15 g, a thumb of ginger is 20 g, a 
 - [Issue #6](https://github.com/lucharo/recipe-portfolio/issues/6) and [issue #42](https://github.com/lucharo/recipe-portfolio/issues/42).
 
 _Created: 2026-12-31 · Updated: 2026-12-31 · Verified: 2026-12-31_
+
+## What happens to a recipe I paste?
+
+**Short answer:** It stays in your browser. Anyone can paste text or a link at [`/import`](https://cook.luischav.es/import), correct what was read and cook from it. It never goes into `src/recipes/`: the page is a scratchpad, not a way to add to the collection.
+
+"Share" puts the whole recipe in the link, after the `#`. Browsers never send that part to a server, so nothing is stored.
+
+Text works best. In our tries on 30 December 2026, food.com refused about half the links and YouTube most of them. The page then asks for the text.
+
+### Sources
+
+- [`src/lib/import/`](../../src/lib/import): reads, keeps and shares a pasted recipe.
+- [CONTRIBUTING.md](../../CONTRIBUTING.md): how links are fetched, and the limit per visitor.
+
+_Created: 2027-01-01 · Updated: 2027-01-01 · Verified: 2027-01-01_
+
+## Is the AI that sorts a pasted recipe free?
+
+**Short answer:** Yes. Cloudflare gives 10,000 units (neurons) a day, also on the paid plan, and charges for more. The site stops after 44 tries a day, which is at most 7,454 units. If the count cannot be read, the AI is not asked.
+
+Short texts used 2 to 8 units, a long post 24. The count covers this site only: anything else that uses Workers AI on the same account uses the same allowance.
+
+### Sources
+
+- [`ask-ai.ts`](../../src/lib/server/ask-ai.ts): the limits, and a test that fails when they no longer fit.
+- [CONTRIBUTING.md, "Asking an AI"](../../CONTRIBUTING.md#asking-an-ai).
+- [Workers AI pricing](https://developers.cloudflare.com/workers-ai/platform/pricing/).
+
+_Created: 2027-01-01 · Updated: 2027-01-01 · Verified: 2027-01-01_
+
+## Why do only some recipes have a real photo?
+
+**Short answer:** A photo is used only when it surely shows the dish, either our own or a free one with a credit at the end of the page. The other recipes keep their generated picture until there is one. Generated pictures that try to pass for real photos looked wrong, so they were not used.
+
+### Sources
+
+- Pull requests [#62](https://github.com/lucharo/recipe-portfolio/pull/62) and [#66](https://github.com/lucharo/recipe-portfolio/pull/66).
+
+_Created: 2027-01-01 · Updated: 2027-01-01 · Verified: 2027-01-01_
